@@ -163,12 +163,12 @@
    "updated": 1793462726700
   },
   "vo:sight": {
-   "box": 5,
-   "seen": 12,
+   "box": 1,
+   "seen": 13,
    "right": 9,
-   "wrong": 3,
-   "due": 1797056623422,
-   "updated": 1795847023422
+   "wrong": 4,
+   "due": 1795885993565,
+   "updated": 1795885993565
   },
   "vo:bridge": {
    "box": 5,
@@ -2036,91 +2036,91 @@
   },
   "vo:hearing": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1795861388035,
-   "updated": 1795846988035
+   "wrong": 1,
+   "due": 1795885960694,
+   "updated": 1795885960694
   },
   "vo:improve": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861391186,
-   "updated": 1795846991186
+   "due": 1795972355916,
+   "updated": 1795885955916
   },
   "vo:forward": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1795846999621,
-   "updated": 1795846999621
+   "due": 1795972376050,
+   "updated": 1795885976050
   },
   "vo:the-same": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861403547,
-   "updated": 1795847003547
+   "due": 1795972385331,
+   "updated": 1795885985331
   },
   "vo:touch": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861406502,
-   "updated": 1795847006502
+   "due": 1795972365577,
+   "updated": 1795885965577
   },
   "vo:be-wrong": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861411386,
-   "updated": 1795847011386
+   "due": 1795972389865,
+   "updated": 1795885989865
   },
   "vo:earth": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861413671,
-   "updated": 1795847013671
+   "due": 1795972348016,
+   "updated": 1795885948016
   },
   "vo:rarely": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1795847016608,
-   "updated": 1795847016608
+   "wrong": 2,
+   "due": 1795885981133,
+   "updated": 1795885981133
   },
   "vo:false": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861426373,
-   "updated": 1795847026373
+   "due": 1795972344866,
+   "updated": 1795885944866
   },
   "vo:surprised": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1795861431257,
-   "updated": 1795847031257
+   "due": 1795972351717,
+   "updated": 1795885951717
   },
   "vo:main": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1795847038075,
-   "updated": 1795847038075
+   "due": 1795972369682,
+   "updated": 1795885969682
   }
  },
  "sessions": [
@@ -2832,7 +2832,18 @@
    "total": 12,
    "correct": 10,
    "ms": 73497
+  },
+  {
+   "id": "c1570e45-130b-44d3-a0cc-a1b8e7ae1303",
+   "at": 1795886033953,
+   "mastered": 50,
+   "module": "units",
+   "part": "meaning",
+   "unit": "2026-11-28-get-ready-1",
+   "total": 12,
+   "correct": 9,
+   "ms": 93818
   }
  ],
- "updated": 1795885933815
+ "updated": 1795886033953
 }
