@@ -1931,52 +1931,52 @@
    "updated": 1795456118654
   },
   "vo:although": {
-   "box": 2,
-   "seen": 3,
-   "right": 2,
+   "box": 3,
+   "seen": 4,
+   "right": 3,
    "wrong": 1,
-   "due": 1795933322386,
-   "updated": 1795846922386
+   "due": 1796145072419,
+   "updated": 1795885872419
   },
   "vo:sand": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
-   "wrong": 0,
-   "due": 1795933262502,
-   "updated": 1795846862502
-  },
-  "vo:be-unable-to": {
-   "box": 1,
-   "seen": 3,
-   "right": 1,
-   "wrong": 2,
-   "due": 1795846937489,
-   "updated": 1795846937489
-  },
-  "vo:definitely": {
    "box": 3,
    "seen": 3,
    "right": 3,
    "wrong": 0,
-   "due": 1796106118283,
-   "updated": 1795846918283
+   "due": 1796145086376,
+   "updated": 1795885886376
+  },
+  "vo:be-unable-to": {
+   "box": 1,
+   "seen": 4,
+   "right": 2,
+   "wrong": 2,
+   "due": 1795900283991,
+   "updated": 1795885883991
+  },
+  "vo:definitely": {
+   "box": 1,
+   "seen": 4,
+   "right": 3,
+   "wrong": 1,
+   "due": 1795885921027,
+   "updated": 1795885921027
   },
   "vo:at-all": {
-   "box": 1,
-   "seen": 3,
-   "right": 1,
+   "box": 2,
+   "seen": 4,
+   "right": 2,
    "wrong": 2,
-   "due": 1795846947161,
-   "updated": 1795846947161
+   "due": 1795972304463,
+   "updated": 1795885904463
   },
   "vo:disappear": {
-   "box": 3,
-   "seen": 3,
-   "right": 2,
+   "box": 4,
+   "seen": 4,
+   "right": 3,
    "wrong": 1,
-   "due": 1796106142002,
-   "updated": 1795846942002
+   "due": 1796490698503,
+   "updated": 1795885898503
   },
   "vo:really": {
    "box": 3,
@@ -1987,52 +1987,52 @@
    "updated": 1795846956972
   },
   "vo:kilometer": {
+   "box": 4,
+   "seen": 4,
+   "right": 4,
+   "wrong": 0,
+   "due": 1796490708907,
+   "updated": 1795885908907
+  },
+  "vo:however": {
+   "box": 1,
+   "seen": 4,
+   "right": 2,
+   "wrong": 2,
+   "due": 1795885912672,
+   "updated": 1795885912672
+  },
+  "vo:sense": {
    "box": 3,
    "seen": 3,
    "right": 3,
    "wrong": 0,
-   "due": 1796106104633,
-   "updated": 1795846904633
-  },
-  "vo:however": {
-   "box": 2,
-   "seen": 3,
-   "right": 2,
-   "wrong": 1,
-   "due": 1795933312229,
-   "updated": 1795846912229
-  },
-  "vo:sense": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
-   "wrong": 0,
-   "due": 1795933330376,
-   "updated": 1795846930376
+   "due": 1796145063106,
+   "updated": 1795885863106
   },
   "vo:invent": {
-   "box": 3,
-   "seen": 3,
-   "right": 2,
+   "box": 4,
+   "seen": 4,
+   "right": 3,
    "wrong": 1,
-   "due": 1796106127074,
-   "updated": 1795846927074
+   "due": 1796490692864,
+   "updated": 1795885892864
   },
   "vo:smell": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1795933351762,
-   "updated": 1795846951762
+   "due": 1796145065505,
+   "updated": 1795885865505
   },
   "vo:swimmer": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1795933333112,
-   "updated": 1795846933112
+   "due": 1796145095432,
+   "updated": 1795885895432
   },
   "vo:hearing": {
    "box": 1,
@@ -2821,7 +2821,18 @@
    "total": 12,
    "correct": 9,
    "ms": 68922
+  },
+  {
+   "id": "ef6cc5e5-fd01-4a3f-ba50-1d3cca9c49a6",
+   "at": 1795885933815,
+   "mastered": 51,
+   "module": "units",
+   "part": "meaning",
+   "unit": "2026-11-28-get-ready-1",
+   "total": 12,
+   "correct": 10,
+   "ms": 73497
   }
  ],
- "updated": 1795847054111
+ "updated": 1795885933815
 }
