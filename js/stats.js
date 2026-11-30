@@ -16,8 +16,9 @@ const PART_TITLES = {
   vocab: 'אוצר מילים', meaning: 'פירוש מילים', typed: 'כתיבת פירוש', grammar: 'דקדוק', unseen: 'Unseen', mock: 'מבחן דמה', gtest: 'מבחן דקדוק', mywords: 'המילים שסימנו',
   ratio: 'יחס ופרופורציה', scale: 'קנה מידה', circle: 'מעגל ועיגול', percent: 'אחוזים', pyth: 'פיתגורס', angles: 'זוויות מתאימות', sheet: 'דף החזרה',
   n: 'שם עצם', a: 'שם תואר', v: 'פעלים וזמנים', r: 'גופים מאזכרים', find: 'מוצאים בטקסט', read: 'קוראים ועונים',
+  q: 'מילות שאלה ורמות', conn: 'מילות קישור', ref: 'מאזכרים', pos: 'חלקי דיבור', np: 'צירופים שמניים', lang: 'לשון בטקסט', open: 'שאלות פתוחות',
 };
-const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', hb: 'hebrew', m8: 'math',
+const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
   vo: 'units', ug: 'units', rd: 'units', uw: 'units' };
 
 const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
