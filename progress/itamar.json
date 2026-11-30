@@ -2121,6 +2121,102 @@
    "wrong": 2,
    "due": 1796049399382,
    "updated": 1796049399382
+  },
+  "h8:c:3:rel": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796063874380,
+   "updated": 1796049474380
+  },
+  "h8:c:8:gap": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049482315,
+   "updated": 1796049482315
+  },
+  "h8:c:9:alt": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796063890047,
+   "updated": 1796049490047
+  },
+  "h8:c:19:alt": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049502850,
+   "updated": 1796049502850
+  },
+  "h8:c:15:alt": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049535762,
+   "updated": 1796049535762
+  },
+  "h8:c:15:rel": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049548093,
+   "updated": 1796049548093
+  },
+  "h8:c:29:alt": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049568999,
+   "updated": 1796049568999
+  },
+  "h8:c:1:alt": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796063980118,
+   "updated": 1796049580118
+  },
+  "h8:c:20:gap": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796049603572,
+   "updated": 1796049603572
+  },
+  "h8:c:8:rel": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796064009523,
+   "updated": 1796049609523
+  },
+  "h8:c:23:gap": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796064015840,
+   "updated": 1796049615840
+  },
+  "h8:c:24:gap": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796064021975,
+   "updated": 1796049621975
   }
  },
  "sessions": [
@@ -2898,7 +2994,18 @@
    "total": 12,
    "correct": 10,
    "ms": 69687
+  },
+  {
+   "id": "a935f3d8-03d2-46b1-98f6-b2fa846629ed",
+   "at": 1796049771524,
+   "mastered": 65,
+   "module": "hebrew8",
+   "part": "conn",
+   "unit": "2026-12-02-hebrew",
+   "total": 12,
+   "correct": 6,
+   "ms": 305487
   }
  ],
- "updated": 1796049429586
+ "updated": 1796049771524
 }
