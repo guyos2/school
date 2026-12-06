@@ -955,99 +955,99 @@
   },
   "vo:call": {
    "box": 5,
-   "seen": 13,
-   "right": 13,
+   "seen": 14,
+   "right": 14,
    "wrong": 0,
-   "due": 1796881054094,
-   "updated": 1795671454094
+   "due": 1797759840257,
+   "updated": 1796550240257
   },
   "vo:look-for": {
-   "box": 2,
-   "seen": 14,
-   "right": 6,
+   "box": 3,
+   "seen": 15,
+   "right": 7,
    "wrong": 8,
-   "due": 1795757850873,
-   "updated": 1795671450873
+   "due": 1796809434218,
+   "updated": 1796550234218
   },
   "vo:cry": {
    "box": 5,
-   "seen": 13,
-   "right": 10,
+   "seen": 14,
+   "right": 11,
    "wrong": 3,
-   "due": 1796881056789,
-   "updated": 1795671456789
+   "due": 1797759790498,
+   "updated": 1796550190498
   },
   "vo:learn": {
    "box": 5,
-   "seen": 14,
-   "right": 13,
+   "seen": 15,
+   "right": 14,
    "wrong": 1,
-   "due": 1796881076947,
-   "updated": 1795671476947
+   "due": 1797759806825,
+   "updated": 1796550206825
   },
   "vo:put": {
-   "box": 2,
-   "seen": 13,
-   "right": 11,
-   "wrong": 2,
-   "due": 1795757894092,
-   "updated": 1795671494092
-  },
-  "vo:choose": {
-   "box": 5,
-   "seen": 13,
-   "right": 10,
-   "wrong": 3,
-   "due": 1796881097861,
-   "updated": 1795671497861
-  },
-  "vo:help": {
-   "box": 5,
-   "seen": 13,
-   "right": 13,
-   "wrong": 0,
-   "due": 1796881029578,
-   "updated": 1795671429578
-  },
-  "vo:take-care-of": {
-   "box": 1,
-   "seen": 13,
-   "right": 11,
-   "wrong": 2,
-   "due": 1795671481655,
-   "updated": 1795671481655
-  },
-  "vo:give": {
-   "box": 2,
-   "seen": 14,
-   "right": 10,
-   "wrong": 4,
-   "due": 1795757888078,
-   "updated": 1795671488078
-  },
-  "vo:win": {
-   "box": 5,
-   "seen": 14,
-   "right": 13,
-   "wrong": 1,
-   "due": 1796881041449,
-   "updated": 1795671441449
-  },
-  "vo:find": {
-   "box": 5,
-   "seen": 13,
-   "right": 10,
-   "wrong": 3,
-   "due": 1796881035806,
-   "updated": 1795671435806
-  },
-  "vo:begin": {
-   "box": 5,
+   "box": 3,
    "seen": 14,
    "right": 12,
    "wrong": 2,
-   "due": 1796881066976,
-   "updated": 1795671466976
+   "due": 1796809409645,
+   "updated": 1796550209645
+  },
+  "vo:choose": {
+   "box": 5,
+   "seen": 14,
+   "right": 11,
+   "wrong": 3,
+   "due": 1797759819687,
+   "updated": 1796550219687
+  },
+  "vo:help": {
+   "box": 5,
+   "seen": 14,
+   "right": 14,
+   "wrong": 0,
+   "due": 1797759812630,
+   "updated": 1796550212630
+  },
+  "vo:take-care-of": {
+   "box": 2,
+   "seen": 14,
+   "right": 12,
+   "wrong": 2,
+   "due": 1796636630529,
+   "updated": 1796550230529
+  },
+  "vo:give": {
+   "box": 3,
+   "seen": 15,
+   "right": 11,
+   "wrong": 4,
+   "due": 1796809437619,
+   "updated": 1796550237619
+  },
+  "vo:win": {
+   "box": 5,
+   "seen": 15,
+   "right": 14,
+   "wrong": 1,
+   "due": 1797759815850,
+   "updated": 1796550215850
+  },
+  "vo:find": {
+   "box": 1,
+   "seen": 14,
+   "right": 10,
+   "wrong": 4,
+   "due": 1796550223691,
+   "updated": 1796550223691
+  },
+  "vo:begin": {
+   "box": 5,
+   "seen": 15,
+   "right": 13,
+   "wrong": 2,
+   "due": 1797759803543,
+   "updated": 1796550203543
   },
   "vo:hard": {
    "box": 1,
@@ -2084,7 +2084,18 @@
    "total": 1,
    "correct": 1,
    "ms": 29007
+  },
+  {
+   "id": "e0d825ba-b396-4b5d-b497-a8a29ff7ba6d",
+   "at": 1796550248167,
+   "mastered": 40,
+   "module": "units",
+   "part": "meaning",
+   "unit": "2026-11-17-english-vocab",
+   "total": 12,
+   "correct": 11,
+   "ms": 60724
   }
  ],
- "updated": 1795846968680
+ "updated": 1796550248167
 }
