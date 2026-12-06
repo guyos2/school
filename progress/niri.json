@@ -1724,6 +1724,102 @@
    "wrong": 1,
    "due": 1796583031005,
    "updated": 1796583031005
+  },
+  "nt:g:rocks:limestone:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597701258,
+   "updated": 1796583301258
+  },
+  "nt:w4": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597716027,
+   "updated": 1796583316027
+  },
+  "nt:g:rocks:kurkar:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583329919,
+   "updated": 1796583329919
+  },
+  "nt:g:rocks:kurkar:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583340129,
+   "updated": 1796583340129
+  },
+  "nt:c:c15:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583345915,
+   "updated": 1796583345915
+  },
+  "nt:c:c15:3": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583370442,
+   "updated": 1796583370442
+  },
+  "nt:q12": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583376814,
+   "updated": 1796583376814
+  },
+  "nt:c:c15:4": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583389287,
+   "updated": 1796583389287
+  },
+  "nt:q11": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597800190,
+   "updated": 1796583400190
+  },
+  "nt:c:c15:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583404509,
+   "updated": 1796583404509
+  },
+  "nt:g:rocks:basalt:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583417946,
+   "updated": 1796583417946
+  },
+  "nt:g:rocks:flint:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583429082,
+   "updated": 1796583429082
   }
  },
  "sessions": [
@@ -2368,7 +2464,18 @@
    "total": 12,
    "correct": 8,
    "ms": 434773
+  },
+  {
+   "id": "69d0e1a0-e1c9-47ae-ad8c-a407b33d2c1c",
+   "at": 1796583509051,
+   "mastered": 0,
+   "module": "nature",
+   "part": "rocks",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 3,
+   "ms": 215414
   }
  ],
- "updated": 1796583189347
+ "updated": 1796583509051
 }
