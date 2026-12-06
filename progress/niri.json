@@ -1484,6 +1484,102 @@
    "wrong": 0,
    "due": 1795861368676,
    "updated": 1795846968676
+  },
+  "nt:gr:res:tree": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596474569,
+   "updated": 1796582074569
+  },
+  "nt:raw:paper": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596480853,
+   "updated": 1796582080853
+  },
+  "nt:raw:plastic": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796582095214,
+   "updated": 1796582095214
+  },
+  "nt:raw:cloth": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596507840,
+   "updated": 1796582107840
+  },
+  "nt:gr:res:fish": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596514744,
+   "updated": 1796582114744
+  },
+  "nt:gr:res:cotton": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796582123666,
+   "updated": 1796582123666
+  },
+  "nt:gr:res:bee": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596535920,
+   "updated": 1796582135920
+  },
+  "nt:q4": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596551652,
+   "updated": 1796582151652
+  },
+  "nt:gr:res:ironr": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596560432,
+   "updated": 1796582160432
+  },
+  "nt:gr:res:plastic": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796582165838,
+   "updated": 1796582165838
+  },
+  "nt:gr:res:cloth": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796582197797,
+   "updated": 1796582197797
+  },
+  "nt:raw:glass": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596608423,
+   "updated": 1796582208423
   }
  },
  "sessions": [
@@ -2095,7 +2191,18 @@
    "total": 12,
    "correct": 11,
    "ms": 60724
+  },
+  {
+   "id": "d905fb77-af5d-4f6e-a30f-5257daf67e38",
+   "at": 1796582268745,
+   "mastered": 0,
+   "module": "nature",
+   "part": "res",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 8,
+   "ms": 203328
   }
  ],
- "updated": 1796550248167
+ "updated": 1796582268745
 }
