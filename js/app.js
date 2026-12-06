@@ -8,6 +8,7 @@ import { renderDictation } from './modules/dictation.js';
 import { renderColumn } from './modules/column.js';
 import { renderNumbers } from './modules/numbers.js';
 import { renderBe } from './modules/be.js';
+import { renderNature } from './modules/nature.js';
 import { renderScience } from './modules/science.js';
 import { renderHebrew } from './modules/hebrew.js';
 import { renderHebrew8 } from './modules/hebrew8.js';
@@ -26,6 +27,7 @@ const MODULES = {
   'english-letters': { title: 'אותיות וקריאה באנגלית', icon: '🔤', render: renderEnglish },
   grammar: { title: 'דקדוק באנגלית', icon: '📘', render: renderGrammar },
   be: { title: 'am / is / are', icon: '🌾', render: renderBe },
+  nature: { title: 'מדעים: משאבי טבע', icon: '🌍', render: renderNature },
   science: { title: 'מדעים', icon: '🔬', render: renderScience },
   hebrew: { title: 'הבנת הנקרא ולשון', icon: '📖', render: renderHebrew },
   hebrew8: { title: 'עברית: הבנת הנקרא ולשון', icon: '📝', render: renderHebrew8 },

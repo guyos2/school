@@ -18,7 +18,7 @@ const PART_TITLES = {
   n: 'שם עצם', a: 'שם תואר', v: 'פעלים וזמנים', r: 'גופים מאזכרים', find: 'מוצאים בטקסט', read: 'קוראים ועונים',
   q: 'מילות שאלה ורמות', conn: 'מילות קישור', ref: 'מאזכרים', pos: 'חלקי דיבור', np: 'צירופים שמניים', lang: 'לשון בטקסט', open: 'שאלות פתוחות',
 };
-const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
+const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', nt: 'nature', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
   vo: 'units', ug: 'units', rd: 'units', uw: 'units' };
 
 const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -278,6 +278,7 @@ function itemLabel(key, grammar) {
   if (prefix === 'uw') return ltr(esc(a));
   if (prefix === 'be') return ltr(esc(key.slice(5).replace('___', '…')));
   if (prefix === 'm8') return a === 'sheet' ? `דף החזרה, שאלה ${esc(b)}` : esc(MATH_GEN[a]?.name ?? a);
+  if (prefix === 'nt') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `משאבי טבע ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'sc') return `מדעים ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'vo') return ltr(esc(a.replace(/-/g, ' ')));
   if (prefix === 'ug') return `דקדוק, תרגיל ${+b + 1}`;

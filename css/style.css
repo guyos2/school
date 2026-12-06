@@ -1081,3 +1081,38 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
   .h8-line { font-size: 19px; }
   .h8-rels td:nth-child(2) { display: none; }
 }
+
+/* nature (משאבי טבע) */
+.nt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.nt-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 14px; background: #f8fafc; border: 2px solid transparent; text-align: center; }
+.nt-card.on, .nt-chip.on, .nt-table tr.on > *, .nt-bar-row.on, .nt-soil-box.on { border-color: #f59e0b; background: #fef3c7; }
+.nt-emoji { font-size: 30px; }
+.nt-table { border-collapse: collapse; width: 100%; }
+.nt-table th, .nt-table td { padding: 8px 10px; border: 1px solid #e2e8f0; text-align: right; }
+.nt-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.nt-step { padding: 6px 12px; border-radius: 12px; background: #e0f2fe; font-weight: 600; }
+.nt-step.end { background: #dcfce7; }
+.nt-arrow { font-weight: 800; color: #64748b; }
+.nt-sort { display: flex; flex-wrap: wrap; gap: 10px; }
+.nt-col { flex: 1 1 140px; border-top: 6px solid var(--g); background: #f8fafc; border-radius: 12px; padding: 8px; }
+.nt-col h4 { margin: 0 0 6px; }
+.nt-chip { display: inline-block; margin: 3px; padding: 5px 10px; border-radius: 12px; background: #fff; border: 2px solid #e2e8f0; }
+.nt-bar-row { display: grid; grid-template-columns: 110px 1fr 120px; align-items: center; gap: 8px; padding: 4px; border-radius: 10px; border: 2px solid transparent; }
+.nt-bar-track { background: #e2e8f0; border-radius: 8px; height: 14px; overflow: hidden; }
+.nt-bar { display: block; height: 100%; border-radius: 8px; }
+.nt-map { width: 100%; max-width: 320px; display: block; margin: 0 auto; }
+.nt-pin circle { fill: #64748b; stroke: #fff; stroke-width: 2; }
+.nt-pin.on circle { fill: #f59e0b; }
+.nt-pin text { font-size: 11px; font-weight: 700; fill: #1e293b; }
+.nt-soil { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.nt-soil-box { flex: 1 1 140px; max-width: 220px; text-align: center; border: 2px solid transparent; border-radius: 12px; padding: 6px; }
+.nt-svg { width: 100%; }
+.nt-text { font-size: 19px; line-height: 2; margin: 8px 0; }
+.nt-gap { display: inline-block; min-width: 3em; text-align: center; border-bottom: 2px dashed #94a3b8; color: #94a3b8; }
+.nt-gap.on { background: #fef3c7; color: #b45309; border-bottom-color: #f59e0b; font-weight: 800; }
+.nt-fill { color: #15803d; }
+.nt-intro { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
+.nt-opt { display: block; width: 100%; text-align: right; margin: 6px 0; padding: 10px 14px; border-radius: 12px; border: 2px solid #e2e8f0; background: #fff; font: inherit; cursor: pointer; }
+.nt-opt.on { border-color: var(--kid, #8b5cf6); background: #ede9fe; }
+.nt-sel { font: inherit; padding: 2px 6px; border-radius: 8px; }
+.nt-long { display: block; font-size: 17px; line-height: 1.5; font-weight: 600; }
