@@ -1487,11 +1487,11 @@
   },
   "nt:gr:res:tree": {
    "box": 1,
-   "seen": 1,
-   "right": 1,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796596474569,
-   "updated": 1796582074569
+   "due": 1796597014261,
+   "updated": 1796582614261
   },
   "nt:raw:paper": {
    "box": 1,
@@ -1503,11 +1503,11 @@
   },
   "nt:raw:plastic": {
    "box": 1,
-   "seen": 1,
-   "right": 0,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796582095214,
-   "updated": 1796582095214
+   "due": 1796597063734,
+   "updated": 1796582663734
   },
   "nt:raw:cloth": {
    "box": 1,
@@ -1527,19 +1527,19 @@
   },
   "nt:gr:res:cotton": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796582123666,
-   "updated": 1796582123666
+   "wrong": 2,
+   "due": 1796582485039,
+   "updated": 1796582485039
   },
   "nt:gr:res:bee": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796596535920,
-   "updated": 1796582135920
+   "due": 1796669072082,
+   "updated": 1796582672082
   },
   "nt:q4": {
    "box": 1,
@@ -1559,19 +1559,19 @@
   },
   "nt:gr:res:plastic": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796582165838,
-   "updated": 1796582165838
+   "wrong": 2,
+   "due": 1796582576660,
+   "updated": 1796582576660
   },
   "nt:gr:res:cloth": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796582197797,
-   "updated": 1796582197797
+   "due": 1796668943605,
+   "updated": 1796582543605
   },
   "nt:raw:glass": {
    "box": 1,
@@ -1580,6 +1580,54 @@
    "wrong": 0,
    "due": 1796596608423,
    "updated": 1796582208423
+  },
+  "nt:gr:res:oil": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596918502,
+   "updated": 1796582518502
+  },
+  "nt:q2": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796596936163,
+   "updated": 1796582536163
+  },
+  "nt:q5": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597025267,
+   "updated": 1796582625267
+  },
+  "nt:gr:res:rock": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597080489,
+   "updated": 1796582680489
+  },
+  "nt:gr:res:pot": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796582686069,
+   "updated": 1796582686069
+  },
+  "nt:gr:res:sand": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796597098895,
+   "updated": 1796582698895
   }
  },
  "sessions": [
@@ -2202,7 +2250,18 @@
    "total": 12,
    "correct": 8,
    "ms": 203328
+  },
+  {
+   "id": "14ea2d49-62ef-4037-b143-189a6719b696",
+   "at": 1796582740640,
+   "mastered": 0,
+   "module": "nature",
+   "part": "res",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 9,
+   "ms": 340181
   }
  ],
- "updated": 1796582268745
+ "updated": 1796582740640
 }
