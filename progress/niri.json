@@ -2012,6 +2012,102 @@
    "wrong": 1,
    "due": 1796583868502,
    "updated": 1796583868502
+  },
+  "nt:g:props:shine:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796598355341,
+   "updated": 1796583955341
+  },
+  "nt:w25": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796598360966,
+   "updated": 1796583960966
+  },
+  "nt:g:props:elec:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796598375183,
+   "updated": 1796583975183
+  },
+  "nt:c:c18:3": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796583981085,
+   "updated": 1796583981085
+  },
+  "nt:w23": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796598389156,
+   "updated": 1796583989156
+  },
+  "nt:c:c18:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584003595,
+   "updated": 1796584003595
+  },
+  "nt:c:c18:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584013583,
+   "updated": 1796584013583
+  },
+  "nt:g:props:insul:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584024009,
+   "updated": 1796584024009
+  },
+  "nt:g:props:forge:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584033420,
+   "updated": 1796584033420
+  },
+  "nt:c:c18:4": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584048463,
+   "updated": 1796584048463
+  },
+  "nt:c:c18:2": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1796584055434,
+   "updated": 1796584055434
+  },
+  "nt:w24": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1796598464857,
+   "updated": 1796584064857
   }
  },
  "sessions": [
@@ -2689,7 +2785,18 @@
    "total": 12,
    "correct": 4,
    "ms": 180020
+  },
+  {
+   "id": "3a7b8ad6-a792-45a9-a475-3be5ea9e6d2e",
+   "at": 1796584114508,
+   "mastered": 0,
+   "module": "nature",
+   "part": "props",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 5,
+   "ms": 168986
   }
  ],
- "updated": 1796583930506
+ "updated": 1796584114508
 }
