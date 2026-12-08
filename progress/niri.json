@@ -1630,100 +1630,100 @@
    "updated": 1796582698895
   },
   "nt:x1": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597240049,
-   "updated": 1796582840049
+   "due": 1796847409121,
+   "updated": 1796761009121
   },
   "nt:q7": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597247331,
-   "updated": 1796582847331
+   "due": 1796847528657,
+   "updated": 1796761128657
   },
   "nt:w2": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1796597316909,
-   "updated": 1796582916909
+   "wrong": 1,
+   "due": 1796761144422,
+   "updated": 1796761144422
   },
   "nt:gr:renew:sun": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597326510,
-   "updated": 1796582926510
+   "due": 1796847552566,
+   "updated": 1796761152566
   },
   "nt:gr:renew:gas": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796582933335,
-   "updated": 1796582933335
+   "wrong": 2,
+   "due": 1796761026786,
+   "updated": 1796761026786
   },
   "nt:w3": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597358392,
-   "updated": 1796582958392
+   "due": 1796847458030,
+   "updated": 1796761058030
   },
   "nt:w1": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597362280,
-   "updated": 1796582962280
+   "due": 1796847419150,
+   "updated": 1796761019150
   },
   "nt:gr:renew:coal": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597368590,
-   "updated": 1796582968590
+   "due": 1796847526104,
+   "updated": 1796761126104
   },
   "nt:c:c14:3": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796582987355,
-   "updated": 1796582987355
+   "wrong": 2,
+   "due": 1796761104836,
+   "updated": 1796761104836
   },
   "nt:gr:renew:wind": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796583003557,
-   "updated": 1796583003557
+   "due": 1796847416207,
+   "updated": 1796761016207
   },
   "nt:gr:renew:rocks2": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597416366,
-   "updated": 1796583016366
+   "due": 1796847534993,
+   "updated": 1796761134993
   },
   "nt:q9": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796583031005,
-   "updated": 1796583031005
+   "due": 1796847405519,
+   "updated": 1796761005519
   },
   "nt:g:rocks:limestone:0": {
    "box": 1,
@@ -2807,7 +2807,18 @@
    "total": 12,
    "correct": 11,
    "ms": 109275
+  },
+  {
+   "id": "cd4e2984-3516-472b-8d3d-2997692148b1",
+   "at": 1796761169572,
+   "mastered": 0,
+   "module": "nature",
+   "part": "renew",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 9,
+   "ms": 173442
   }
  ],
- "updated": 1796760969572
+ "updated": 1796761169572
 }
