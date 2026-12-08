@@ -2015,99 +2015,99 @@
   },
   "nt:g:props:shine:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1796598355341,
-   "updated": 1796583955341
+   "wrong": 1,
+   "due": 1796761801175,
+   "updated": 1796761801175
   },
   "nt:w25": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796598360966,
-   "updated": 1796583960966
+   "due": 1796848170457,
+   "updated": 1796761770457
   },
   "nt:g:props:elec:0": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796598375183,
-   "updated": 1796583975183
+   "due": 1796848141525,
+   "updated": 1796761741525
   },
   "nt:c:c18:3": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583981085,
-   "updated": 1796583981085
+   "wrong": 2,
+   "due": 1796761794972,
+   "updated": 1796761794972
   },
   "nt:w23": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796598389156,
-   "updated": 1796583989156
+   "due": 1796848226534,
+   "updated": 1796761826534
   },
   "nt:c:c18:1": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796584003595,
-   "updated": 1796584003595
+   "due": 1796848147010,
+   "updated": 1796761747010
   },
   "nt:c:c18:0": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796584013583,
-   "updated": 1796584013583
+   "due": 1796848152861,
+   "updated": 1796761752861
   },
   "nt:g:props:insul:0": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796584024009,
-   "updated": 1796584024009
+   "due": 1796848133050,
+   "updated": 1796761733050
   },
   "nt:g:props:forge:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796584033420,
-   "updated": 1796584033420
+   "wrong": 2,
+   "due": 1796761780958,
+   "updated": 1796761780958
   },
   "nt:c:c18:4": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796584048463,
-   "updated": 1796584048463
+   "wrong": 2,
+   "due": 1796761821648,
+   "updated": 1796761821648
   },
   "nt:c:c18:2": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796584055434,
-   "updated": 1796584055434
+   "wrong": 2,
+   "due": 1796761766504,
+   "updated": 1796761766504
   },
   "nt:w24": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796598464857,
-   "updated": 1796584064857
+   "due": 1796848156817,
+   "updated": 1796761756817
   }
  },
  "sessions": [
@@ -2851,7 +2851,18 @@
    "total": 12,
    "correct": 3,
    "ms": 137889
+  },
+  {
+   "id": "3da37893-4850-412a-9292-c038a642df71",
+   "at": 1796761929496,
+   "mastered": 0,
+   "module": "nature",
+   "part": "props",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 7,
+   "ms": 199967
   }
  ],
- "updated": 1796761706988
+ "updated": 1796761929497
 }
