@@ -1919,99 +1919,99 @@
   },
   "nt:w20": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583761478,
-   "updated": 1796583761478
+   "wrong": 2,
+   "due": 1796761586888,
+   "updated": 1796761586888
   },
   "nt:g:metals:fe:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1796598174393,
-   "updated": 1796583774393
+   "wrong": 1,
+   "due": 1796761619519,
+   "updated": 1796761619519
   },
   "nt:c:c17:2": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583784877,
-   "updated": 1796583784877
+   "wrong": 2,
+   "due": 1796761634027,
+   "updated": 1796761634027
   },
   "nt:g:metals:alu:0": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796598189848,
-   "updated": 1796583789848
+   "due": 1796848029089,
+   "updated": 1796761629089
   },
   "nt:c:c17:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583795738,
-   "updated": 1796583795738
+   "wrong": 2,
+   "due": 1796761665768,
+   "updated": 1796761665768
   },
   "nt:g:metals:sn:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583801209,
-   "updated": 1796583801209
+   "wrong": 2,
+   "due": 1796761608844,
+   "updated": 1796761608844
   },
   "nt:g:metals:hg:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1796598205793,
-   "updated": 1796583805793
+   "wrong": 1,
+   "due": 1796761663336,
+   "updated": 1796761663336
   },
   "nt:c:c17:1": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583810163,
-   "updated": 1796583810163
+   "wrong": 2,
+   "due": 1796761614334,
+   "updated": 1796761614334
   },
   "nt:w19": {
    "box": 1,
-   "seen": 1,
-   "right": 0,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796583820287,
-   "updated": 1796583820287
+   "due": 1796776049463,
+   "updated": 1796761649463
   },
   "nt:g:metals:cu:0": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1796598230055,
-   "updated": 1796583830055
+   "wrong": 1,
+   "due": 1796761659551,
+   "updated": 1796761659551
   },
   "nt:c:c17:3": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1796583837665,
-   "updated": 1796583837665
+   "due": 1796847976619,
+   "updated": 1796761576619
   },
   "nt:c:c17:4": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1796583868502,
-   "updated": 1796583868502
+   "wrong": 2,
+   "due": 1796761655433,
+   "updated": 1796761655433
   },
   "nt:g:props:shine:0": {
    "box": 1,
@@ -2840,7 +2840,18 @@
    "total": 12,
    "correct": 6,
    "ms": 161412
+  },
+  {
+   "id": "8db12658-948d-4d6c-835d-e1e3e1255b22",
+   "at": 1796761706988,
+   "mastered": 0,
+   "module": "nature",
+   "part": "metals",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 3,
+   "ms": 137889
   }
  ],
- "updated": 1796761552051
+ "updated": 1796761706988
 }
