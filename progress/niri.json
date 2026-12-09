@@ -1750,20 +1750,20 @@
    "updated": 1796761328808
   },
   "nt:g:rocks:kurkar:1": {
-   "box": 2,
-   "seen": 3,
-   "right": 1,
+   "box": 3,
+   "seen": 4,
+   "right": 2,
    "wrong": 2,
-   "due": 1796848673400,
-   "updated": 1796762273400
+   "due": 1797089233902,
+   "updated": 1796830033902
   },
   "nt:c:c15:0": {
    "box": 1,
-   "seen": 4,
+   "seen": 5,
    "right": 1,
-   "wrong": 3,
-   "due": 1796827345043,
-   "updated": 1796827345043
+   "wrong": 4,
+   "due": 1796830062017,
+   "updated": 1796830062017
   },
   "nt:c:c15:3": {
    "box": 2,
@@ -1774,12 +1774,12 @@
    "updated": 1796761307236
   },
   "nt:q12": {
-   "box": 1,
-   "seen": 3,
-   "right": 2,
+   "box": 2,
+   "seen": 4,
+   "right": 3,
    "wrong": 1,
-   "due": 1796841709642,
-   "updated": 1796827309642
+   "due": 1796916474794,
+   "updated": 1796830074794
   },
   "nt:c:c15:4": {
    "box": 2,
@@ -1799,11 +1799,11 @@
   },
   "nt:c:c15:1": {
    "box": 1,
-   "seen": 4,
-   "right": 1,
+   "seen": 5,
+   "right": 2,
    "wrong": 3,
-   "due": 1796827431958,
-   "updated": 1796827431958
+   "due": 1796844404192,
+   "updated": 1796830004192
   },
   "nt:g:rocks:basalt:1": {
    "box": 2,
@@ -2110,28 +2110,28 @@
    "updated": 1796761756817
   },
   "nt:g:rocks:basalt:0": {
-   "box": 1,
-   "seen": 2,
-   "right": 2,
+   "box": 2,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796841808978,
-   "updated": 1796827408978
+   "due": 1796916493112,
+   "updated": 1796830093112
   },
   "nt:g:rocks:granite:0": {
-   "box": 1,
-   "seen": 2,
-   "right": 1,
+   "box": 2,
+   "seen": 3,
+   "right": 2,
    "wrong": 1,
-   "due": 1796827458167,
-   "updated": 1796827458167
+   "due": 1796916392947,
+   "updated": 1796829992947
   },
   "nt:w6": {
    "box": 1,
-   "seen": 2,
-   "right": 2,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796841773575,
-   "updated": 1796827373575
+   "due": 1796844509853,
+   "updated": 1796830109853
   },
   "nt:w5": {
    "box": 2,
@@ -2142,36 +2142,44 @@
    "updated": 1796827325197
   },
   "nt:w7": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796841683763,
-   "updated": 1796827283763
+   "due": 1796916534708,
+   "updated": 1796830134708
   },
   "nt:q13": {
    "box": 1,
-   "seen": 1,
-   "right": 1,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796841714677,
-   "updated": 1796827314677
+   "due": 1796844424260,
+   "updated": 1796830024260
   },
   "nt:x4": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796841760957,
-   "updated": 1796827360957
+   "due": 1796916467039,
+   "updated": 1796830067039
   },
   "nt:w8": {
+   "box": 2,
+   "seen": 2,
+   "right": 1,
+   "wrong": 1,
+   "due": 1796916483326,
+   "updated": 1796830083326
+  },
+  "nt:c:c15:2": {
    "box": 1,
    "seen": 1,
    "right": 0,
    "wrong": 1,
-   "due": 1796827435053,
-   "updated": 1796827435053
+   "due": 1796830123230,
+   "updated": 1796830123230
   }
  },
  "sessions": [
@@ -2948,7 +2956,18 @@
    "total": 12,
    "correct": 8,
    "ms": 270055
+  },
+  {
+   "id": "dcdbd7e9-74fd-4507-be8f-691cd226dfa3",
+   "at": 1796830182659,
+   "mastered": 0,
+   "module": "nature",
+   "part": "rocks",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 10,
+   "ms": 191953
   }
  ],
- "updated": 1796827548019
+ "updated": 1796830182659
 }
