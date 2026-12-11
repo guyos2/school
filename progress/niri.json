@@ -1486,12 +1486,12 @@
    "updated": 1795846968676
   },
   "nt:gr:res:tree": {
-   "box": 1,
-   "seen": 3,
-   "right": 3,
+   "box": 2,
+   "seen": 4,
+   "right": 4,
    "wrong": 0,
-   "due": 1796775300438,
-   "updated": 1796760900438
+   "due": 1797062388418,
+   "updated": 1796975988418
   },
   "nt:raw:paper": {
    "box": 2,
@@ -1502,12 +1502,12 @@
    "updated": 1796760932733
   },
   "nt:raw:plastic": {
-   "box": 1,
-   "seen": 2,
-   "right": 1,
+   "box": 2,
+   "seen": 3,
+   "right": 2,
    "wrong": 1,
-   "due": 1796597063734,
-   "updated": 1796582663734
+   "due": 1797062364291,
+   "updated": 1796975964291
   },
   "nt:raw:cloth": {
    "box": 2,
@@ -1518,36 +1518,36 @@
    "updated": 1796760928210
   },
   "nt:gr:res:fish": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796847263797,
-   "updated": 1796760863797
+   "due": 1797235182835,
+   "updated": 1796975982835
   },
   "nt:gr:res:cotton": {
-   "box": 1,
-   "seen": 3,
-   "right": 0,
+   "box": 2,
+   "seen": 4,
+   "right": 1,
    "wrong": 3,
-   "due": 1796760905458,
-   "updated": 1796760905458
+   "due": 1797062414895,
+   "updated": 1796976014895
   },
   "nt:gr:res:bee": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796669072082,
-   "updated": 1796582672082
+   "due": 1797235224075,
+   "updated": 1796976024075
   },
   "nt:q4": {
    "box": 1,
-   "seen": 2,
-   "right": 2,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796775285120,
-   "updated": 1796760885120
+   "due": 1796990401243,
+   "updated": 1796976001243
   },
   "nt:gr:res:ironr": {
    "box": 2,
@@ -1566,12 +1566,12 @@
    "updated": 1796760938472
   },
   "nt:gr:res:cloth": {
-   "box": 2,
-   "seen": 2,
-   "right": 1,
+   "box": 3,
+   "seen": 3,
+   "right": 2,
    "wrong": 1,
-   "due": 1796668943605,
-   "updated": 1796582543605
+   "due": 1797235220593,
+   "updated": 1796976020593
   },
   "nt:raw:glass": {
    "box": 2,
@@ -1582,12 +1582,12 @@
    "updated": 1796760946599
   },
   "nt:gr:res:oil": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1796847316352,
-   "updated": 1796760916352
+   "due": 1797235170457,
+   "updated": 1796975970457
   },
   "nt:q2": {
    "box": 2,
@@ -1598,36 +1598,36 @@
    "updated": 1796760956225
   },
   "nt:q5": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
-   "wrong": 0,
-   "due": 1796597025267,
-   "updated": 1796582625267
-  },
-  "nt:gr:res:rock": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
-   "wrong": 0,
-   "due": 1796597080489,
-   "updated": 1796582680489
-  },
-  "nt:gr:res:pot": {
    "box": 2,
    "seen": 2,
-   "right": 1,
+   "right": 2,
+   "wrong": 0,
+   "due": 1797062378580,
+   "updated": 1796975978580
+  },
+  "nt:gr:res:rock": {
+   "box": 2,
+   "seen": 2,
+   "right": 2,
+   "wrong": 0,
+   "due": 1797062375681,
+   "updated": 1796975975681
+  },
+  "nt:gr:res:pot": {
+   "box": 3,
+   "seen": 3,
+   "right": 2,
    "wrong": 1,
-   "due": 1796847322769,
-   "updated": 1796760922769
+   "due": 1797235210692,
+   "updated": 1796976010692
   },
   "nt:gr:res:sand": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1796597098895,
-   "updated": 1796582698895
+   "due": 1797062406745,
+   "updated": 1796976006745
   },
   "nt:x1": {
    "box": 2,
@@ -3127,7 +3127,18 @@
    "total": 12,
    "correct": 8,
    "ms": 164969
+  },
+  {
+   "id": "8777aa51-8758-47db-a9be-baa4670399c5",
+   "at": 1796976025185,
+   "mastered": 3,
+   "module": "nature",
+   "part": "res",
+   "unit": "2026-12-06-nature",
+   "total": 12,
+   "correct": 12,
+   "ms": 66722
   }
  ],
- "updated": 1796975767264
+ "updated": 1796976025185
 }
