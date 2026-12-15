@@ -14,11 +14,12 @@ const PART_TITLES = {
   spell: 'איות', test: 'הכתבה',
   sub: 'חיסור', mul: 'כפל', mix: 'מעורב', class: 'מהכיתה',
   vocab: 'אוצר מילים', meaning: 'פירוש מילים', typed: 'כתיבת פירוש', grammar: 'דקדוק', unseen: 'Unseen', mock: 'מבחן דמה', gtest: 'מבחן דקדוק', mywords: 'המילים שסימנו',
+  chars: 'מאפייני החיים', needs: 'צורכי קיום', alive: 'חי או לא חי', food: 'הזנה', repro: 'רבייה', move: 'תנועה', comm: 'תקשורת והפרשה', cloze: 'השלמת משפטים',
   ratio: 'יחס ופרופורציה', scale: 'קנה מידה', circle: 'מעגל ועיגול', percent: 'אחוזים', pyth: 'פיתגורס', angles: 'זוויות מתאימות', sheet: 'דף החזרה',
   n: 'שם עצם', a: 'שם תואר', v: 'פעלים וזמנים', r: 'גופים מאזכרים', find: 'מוצאים בטקסט', read: 'קוראים ועונים',
   q: 'מילות שאלה ורמות', conn: 'מילות קישור', ref: 'מאזכרים', pos: 'חלקי דיבור', np: 'צירופים שמניים', lang: 'לשון בטקסט', open: 'שאלות פתוחות',
 };
-const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', nt: 'nature', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
+const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', nt: 'nature', lf: 'life', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
   vo: 'units', ug: 'units', rd: 'units', uw: 'units' };
 
 const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -279,6 +280,7 @@ function itemLabel(key, grammar) {
   if (prefix === 'be') return ltr(esc(key.slice(5).replace('___', '…')));
   if (prefix === 'm8') return a === 'sheet' ? `דף החזרה, שאלה ${esc(b)}` : esc(MATH_GEN[a]?.name ?? a);
   if (prefix === 'nt') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `משאבי טבע ${ltr(esc(key.slice(3)))}`;
+  if (prefix === 'lf') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `מאפייני החיים ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'sc') return `מדעים ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'vo') return ltr(esc(a.replace(/-/g, ' ')));
   if (prefix === 'ug') return `דקדוק, תרגיל ${+b + 1}`;

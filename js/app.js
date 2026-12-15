@@ -9,6 +9,7 @@ import { renderColumn } from './modules/column.js';
 import { renderNumbers } from './modules/numbers.js';
 import { renderBe } from './modules/be.js';
 import { renderNature } from './modules/nature.js';
+import { renderLife } from './modules/life.js';
 import { renderScience } from './modules/science.js';
 import { renderHebrew } from './modules/hebrew.js';
 import { renderHebrew8 } from './modules/hebrew8.js';
@@ -28,6 +29,7 @@ const MODULES = {
   grammar: { title: 'דקדוק באנגלית', icon: '📘', render: renderGrammar },
   be: { title: 'am / is / are', icon: '🌾', render: renderBe },
   nature: { title: 'מדעים: משאבי טבע', icon: '🌍', render: renderNature },
+  life: { title: 'מדעים: מאפייני החיים', icon: '🌱', render: renderLife },
   science: { title: 'מדעים', icon: '🔬', render: renderScience },
   hebrew: { title: 'הבנת הנקרא ולשון', icon: '📖', render: renderHebrew },
   hebrew8: { title: 'עברית: הבנת הנקרא ולשון', icon: '📝', render: renderHebrew8 },

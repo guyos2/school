@@ -1116,3 +1116,20 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
 .nt-opt.on { border-color: var(--kid, #8b5cf6); background: #ede9fe; }
 .nt-sel { font: inherit; padding: 2px 6px; border-radius: 8px; }
 .nt-long { display: block; font-size: 17px; line-height: 1.5; font-weight: 600; }
+
+/* life unit (Hillel): ✔/✘ cells, the רנתג״ה tiles and the wheel */
+.lf-yes { color: #15803d; font-weight: 800; text-align: center !important; background: #f0fdf4; }
+.lf-no { color: #b91c1c; font-weight: 800; text-align: center !important; background: #fef2f2; }
+.lf-mn { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.lf-mn-tile { flex: 1 1 120px; max-width: 190px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 14px; background: #f8fafc; border: 2px solid transparent; text-align: center; }
+.lf-mn-tile.on { border-color: #f59e0b; background: #fef3c7; }
+.lf-mn-letter { font-size: 56px; font-weight: 800; line-height: 1; color: var(--kid, #ec4899); }
+.lf-mn-name { font-weight: 600; }
+.lf-wheel { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+.lf-node line { stroke: #cbd5e1; stroke-width: 2; }
+.lf-node circle { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
+.lf-node.on circle { fill: #fef3c7; stroke: #f59e0b; stroke-width: 3; }
+.lf-emo { font-size: 28px; }
+.lf-lbl { font-size: 12px; font-weight: 700; fill: #1e293b; }
+.lf-hub { fill: #dcfce7; stroke: #16a34a; stroke-width: 3; }
+.lf-hub-t { font-size: 13px; font-weight: 800; fill: #14532d; }
