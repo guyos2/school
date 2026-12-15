@@ -1248,6 +1248,102 @@
    "wrong": 0,
    "due": 1796904652848,
    "updated": 1796890252848
+  },
+  "lf:gr:alive:snail": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797361595010,
+   "updated": 1797361595010
+  },
+  "lf:gr:repro:cat": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376046510,
+   "updated": 1797361646510
+  },
+  "lf:gr:repro:turtle": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376062278,
+   "updated": 1797361662278
+  },
+  "lf:k1": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376102555,
+   "updated": 1797361702555
+  },
+  "lf:gr:comm:ants": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797361718788,
+   "updated": 1797361718788
+  },
+  "lf:m3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376177180,
+   "updated": 1797361777180
+  },
+  "lf:c:z3:3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376225868,
+   "updated": 1797361825868
+  },
+  "lf:c:z1:2": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376263265,
+   "updated": 1797361863265
+  },
+  "lf:gr:needs:breath2": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797361884770,
+   "updated": 1797361884770
+  },
+  "lf:a9": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376326307,
+   "updated": 1797361926307
+  },
+  "lf:c:z2:4": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797362028822,
+   "updated": 1797362028822
+  },
+  "lf:c:z1:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376484349,
+   "updated": 1797362084349
   }
  },
  "sessions": [
@@ -1487,7 +1583,18 @@
    "total": 12,
    "correct": 11,
    "ms": 458525
+  },
+  {
+   "id": "331b302a-4559-4895-a475-b1d7939b6a7d",
+   "at": 1797362139645,
+   "mastered": 0,
+   "module": "life",
+   "part": "mix",
+   "unit": "2026-12-15-life",
+   "total": 12,
+   "correct": 8,
+   "ms": 556324
   }
  ],
- "updated": 1796890332795
+ "updated": 1797362139645
 }
