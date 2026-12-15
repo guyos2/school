@@ -1512,6 +1512,102 @@
    "wrong": 0,
    "due": 1797376863482,
    "updated": 1797362463482
+  },
+  "lf:f2": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376906275,
+   "updated": 1797362506275
+  },
+  "lf:gr:food:lion": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376914081,
+   "updated": 1797362514081
+  },
+  "lf:f4": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376933457,
+   "updated": 1797362533457
+  },
+  "lf:gr:food:rabbit": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376939342,
+   "updated": 1797362539342
+  },
+  "lf:gr:food:giraffe": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376949834,
+   "updated": 1797362549834
+  },
+  "lf:gr:food:pig": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376972287,
+   "updated": 1797362572287
+  },
+  "lf:c:z5:3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376976587,
+   "updated": 1797362576587
+  },
+  "lf:gr:food:cow": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376985289,
+   "updated": 1797362585289
+  },
+  "lf:gr:food:human": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376988738,
+   "updated": 1797362588738
+  },
+  "lf:c:z5:2": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376996239,
+   "updated": 1797362596239
+  },
+  "lf:gr:food:shark": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377011891,
+   "updated": 1797362611891
+  },
+  "lf:gr:food:bear": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377029379,
+   "updated": 1797362629379
   }
  },
  "sessions": [
@@ -1784,7 +1880,18 @@
    "total": 12,
    "correct": 12,
    "ms": 126618
+  },
+  {
+   "id": "32a27fba-3282-433b-90d2-f22f38bbaa39",
+   "at": 1797362630482,
+   "mastered": 0,
+   "module": "life",
+   "part": "food",
+   "unit": "2026-12-15-life",
+   "total": 12,
+   "correct": 12,
+   "ms": 136318
   }
  ],
- "updated": 1797362464585
+ "updated": 1797362630482
 }
