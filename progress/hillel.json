@@ -1250,12 +1250,12 @@
    "updated": 1796890252848
   },
   "lf:gr:alive:snail": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1797361595010,
-   "updated": 1797361595010
+   "due": 1797449100501,
+   "updated": 1797362700501
   },
   "lf:gr:repro:cat": {
    "box": 1,
@@ -1323,11 +1323,11 @@
   },
   "lf:a9": {
    "box": 1,
-   "seen": 1,
-   "right": 1,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1797376326307,
-   "updated": 1797361926307
+   "due": 1797377129773,
+   "updated": 1797362729773
   },
   "lf:c:z2:4": {
    "box": 1,
@@ -1608,6 +1608,86 @@
    "wrong": 0,
    "due": 1797377029379,
    "updated": 1797362629379
+  },
+  "lf:a7": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377061847,
+   "updated": 1797362661847
+  },
+  "lf:gr:alive:butterfly": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377066964,
+   "updated": 1797362666964
+  },
+  "lf:c:z4:1": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797362680798,
+   "updated": 1797362680798
+  },
+  "lf:c:z4:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377095638,
+   "updated": 1797362695638
+  },
+  "lf:gr:alive:chick": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377105635,
+   "updated": 1797362705635
+  },
+  "lf:gr:alive:sprout": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377137226,
+   "updated": 1797362737226
+  },
+  "lf:g:alive:sprout:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1797362754394,
+   "updated": 1797362754394
+  },
+  "lf:a8": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377192042,
+   "updated": 1797362792042
+  },
+  "lf:gr:alive:tree": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377197043,
+   "updated": 1797362797043
+  },
+  "lf:a4": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797377211262,
+   "updated": 1797362811262
   }
  },
  "sessions": [
@@ -1891,7 +1971,18 @@
    "total": 12,
    "correct": 12,
    "ms": 136318
+  },
+  {
+   "id": "4cfc5578-546b-48c1-8403-689894f44110",
+   "at": 1797362826526,
+   "mastered": 0,
+   "module": "life",
+   "part": "alive",
+   "unit": "2026-12-15-life",
+   "total": 12,
+   "correct": 10,
+   "ms": 180389
   }
  ],
- "updated": 1797362630482
+ "updated": 1797362826526
 }
