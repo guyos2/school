@@ -1274,20 +1274,20 @@
    "updated": 1797361662278
   },
   "lf:k1": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1797376102555,
-   "updated": 1797361702555
+   "due": 1797448643192,
+   "updated": 1797362243192
   },
   "lf:gr:comm:ants": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1797361718788,
-   "updated": 1797361718788
+   "due": 1797448692165,
+   "updated": 1797362292165
   },
   "lf:m3": {
    "box": 1,
@@ -1344,6 +1344,86 @@
    "wrong": 0,
    "due": 1797376484349,
    "updated": 1797362084349
+  },
+  "lf:gr:comm:wag": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376579666,
+   "updated": 1797362179666
+  },
+  "lf:k3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376589498,
+   "updated": 1797362189498
+  },
+  "lf:gr:comm:bee3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376597751,
+   "updated": 1797362197751
+  },
+  "lf:gr:comm:talk": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376604367,
+   "updated": 1797362204367
+  },
+  "lf:k5": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376634606,
+   "updated": 1797362234606
+  },
+  "lf:k6": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376658127,
+   "updated": 1797362258127
+  },
+  "lf:gr:comm:sunflower": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376687432,
+   "updated": 1797362287432
+  },
+  "lf:gr:comm:bird3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376698382,
+   "updated": 1797362298382
+  },
+  "lf:gr:comm:cat3": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376710751,
+   "updated": 1797362310751
+  },
+  "lf:gr:comm:hug": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1797376718203,
+   "updated": 1797362318203
   }
  },
  "sessions": [
@@ -1594,7 +1674,18 @@
    "total": 12,
    "correct": 8,
    "ms": 556324
+  },
+  {
+   "id": "fa01a8c0-9ed5-4593-86cd-a3f8a8407208",
+   "at": 1797362319306,
+   "mastered": 0,
+   "module": "life",
+   "part": "comm",
+   "unit": "2026-12-15-life",
+   "total": 12,
+   "correct": 12,
+   "ms": 153868
   }
  ],
- "updated": 1797362139645
+ "updated": 1797362319306
 }
