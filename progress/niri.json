@@ -35,12 +35,12 @@
    "updated": 1792834708508
   },
   "mul:5x10": {
-   "box": 2,
-   "seen": 3,
-   "right": 3,
+   "box": 3,
+   "seen": 4,
+   "right": 4,
    "wrong": 0,
-   "due": 1792946973142,
-   "updated": 1792860573142
+   "due": 1798034059001,
+   "updated": 1797774859001
   },
   "mul:10x10": {
    "box": 3,
@@ -139,12 +139,12 @@
    "updated": 1792928424356
   },
   "mul:4x10": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792921031699,
-   "updated": 1792834631699
+   "due": 1798034067579,
+   "updated": 1797774867579
   },
   "mul:3x4": {
    "box": 3,
@@ -155,76 +155,76 @@
    "updated": 1792928416240
   },
   "mul:2x4": {
-   "box": 2,
-   "seen": 3,
-   "right": 3,
+   "box": 3,
+   "seen": 4,
+   "right": 4,
    "wrong": 0,
-   "due": 1792921115148,
-   "updated": 1792834715148
+   "due": 1798034078774,
+   "updated": 1797774878774
   },
   "mul:4x4": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
-   "wrong": 0,
-   "due": 1792921132922,
-   "updated": 1792834732922
-  },
-  "mul:2x9": {
-   "box": 2,
+   "box": 3,
    "seen": 3,
    "right": 3,
    "wrong": 0,
-   "due": 1792946903387,
-   "updated": 1792860503387
+   "due": 1798034063695,
+   "updated": 1797774863695
+  },
+  "mul:2x9": {
+   "box": 3,
+   "seen": 4,
+   "right": 4,
+   "wrong": 0,
+   "due": 1798034075025,
+   "updated": 1797774875025
   },
   "mul:1x9": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792921050286,
-   "updated": 1792834650286
+   "due": 1798034086853,
+   "updated": 1797774886853
   },
   "mul:9x10": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792921111480,
-   "updated": 1792834711480
+   "due": 1798034055268,
+   "updated": 1797774855268
   },
   "mul:3x9": {
    "box": 2,
-   "seen": 2,
-   "right": 2,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792946915811,
-   "updated": 1792860515811
+   "due": 1797861252053,
+   "updated": 1797774852053
   },
   "mul:4x9": {
-   "box": 2,
-   "seen": 2,
+   "box": 1,
+   "seen": 3,
    "right": 2,
-   "wrong": 0,
-   "due": 1792946950149,
-   "updated": 1792860550149
+   "wrong": 1,
+   "due": 1797774896836,
+   "updated": 1797774896836
   },
   "mul:9x9": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792946898895,
-   "updated": 1792860498895
+   "due": 1798034071356,
+   "updated": 1797774871356
   },
   "mul:5x9": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1792946893407,
-   "updated": 1792860493407
+   "due": 1798034083907,
+   "updated": 1797774883907
   },
   "mul:6x10": {
    "box": 2,
@@ -243,12 +243,12 @@
    "updated": 1792928446617
   },
   "mul:2x6": {
-   "box": 2,
-   "seen": 2,
-   "right": 2,
+   "box": 3,
+   "seen": 3,
+   "right": 3,
    "wrong": 0,
-   "due": 1793014801145,
-   "updated": 1792928401145
+   "due": 1798034090638,
+   "updated": 1797774890638
   },
   "mul:5x6": {
    "box": 2,
@@ -343,7 +343,7 @@
    "sub": 0,
    "win": [],
    "recent": [],
-   "updated": 1792928453335
+   "updated": 1797774906388
   },
   "be:s:I ___ a student.": {
    "box": 4,
@@ -3440,7 +3440,16 @@
    "total": 10,
    "correct": 8,
    "ms": 91988
+  },
+  {
+   "id": "bbfd9ea0-aa95-4a5a-a8d4-fe589b4422c9",
+   "at": 1797774906393,
+   "mastered": 64,
+   "module": "times",
+   "total": 12,
+   "correct": 11,
+   "ms": 72446
   }
  ],
- "updated": 1797678274468
+ "updated": 1797774906393
 }
