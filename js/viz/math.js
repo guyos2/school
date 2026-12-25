@@ -314,6 +314,7 @@ export function panel(container, spec, start = 0) {
   const setup = (s) => { spec = s; methods = METHODS[s.t].filter((m) => !m.ok || m.ok(s)); };
   setup(spec);
   idx = Math.min(start, methods.length - 1);
+  if (methods.some((m) => m.first)) idx = methods.findIndex((m) => m.first); // a step-by-step solution opens first
   const draw = () => {
     const m = methods[idx];
     const { html, caption } = m.render(spec);

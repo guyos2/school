@@ -230,18 +230,21 @@ function learn(root, base, U, topic) {
     <div class="panel wide m8-rules"><h2 class="m8-h">📌 מה צריך לדעת</h2><ul>${U.rules[topic].map((r) => `<li>${ruleHtml(r)}</li>`).join('')}</ul>
       <h2 class="m8-h">⚠️ מלכודות</h2><ul>${U.traps[topic].map((r) => `<li>${ruleHtml(r)}</li>`).join('')}</ul></div>
     <h2 class="section">דוגמה פתורה</h2>
+    ${skills.length > 1 ? `<p class="m8-h3">בחרו סוג תרגיל:</p><div class="sc-tabs m8-types">${skills.map((sk, i) => `<button class="viz-tab" data-sk="${i}">${esc(GEN[sk].name)}</button>`).join('')}</div>` : ''}
     <div class="panel wide" id="ex"></div>
     <div id="viz"></div>
     <div class="row-center"><button class="btn btn-soft" id="other">🔄 דוגמה אחרת</button><a class="btn btn-big" href="${base}/practice/${topic}">לתרגל ✏️</a></div>`;
   let pn = null;
   const draw = () => {
     const q = make(skills[si % skills.length]);
+    root.querySelectorAll('[data-sk]').forEach((b) => b.classList.toggle('active', +b.dataset.sk === si % skills.length));
     root.querySelector('#ex').innerHTML = `<p class="m8-text">${tx(q.text)}</p>${figHtml(q)}
       <ul class="m8-exparts">${q.parts.map((p) => `<li>${p.label ? `<b>${p.label}.</b> ` : ''}${tx(p.q || '')} ${p.q ? '→' : ''} <b>${ansText(p)}</b></li>`).join('')}</ul>
       <p class="m8-h3">איך פותרים:</p>${stepsHtml(q.steps)}`;
     if (pn) pn.set(q.viz); else pn = panel(root.querySelector('#viz'), q.viz, 0);
   };
   root.querySelector('#other').onclick = () => { si++; draw(); };
+  root.querySelectorAll('[data-sk]').forEach((b) => { b.onclick = () => { si = +b.dataset.sk; draw(); }; });
   draw();
 }
 

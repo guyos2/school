@@ -161,7 +161,100 @@ export const CONG_METHODS = [
 const vals = (s) => s.steps.reduce((a, p) => [...a, R2(a.at(-1) * (1 + p / 100))], [s.N]);
 const mul = (p) => fmt(1 + p / 100);
 const withU = (s, x) => `${fmt(x)}${s.unit ? ` ${s.unit}` : ''}`;
+// A bar model ("tape"): rows of segments measured in percent of the starting value, with brackets above and marks below.
+// row: { segs:[{ a, b, fill, text?, ghost?, cross? }], above:[{ a, b, text, col? }], tens?: draw 10% lines up to this percent, marks:[{ p, text }] }
+function tape(rows, maxP = 100) {
+  const k = 480 / Math.max(100, maxP), x0 = 50, H = 40;
+  let y = 0, g = '';
+  rows.forEach((r) => {
+    y += r.above?.length ? 34 : 6;
+    (r.above || []).forEach((b) => {
+      const xa = x0 + b.a * k, xb = x0 + b.b * k, c = b.col || COL.d;
+      g += `<path d="M${xa + 2},${y - 2} L${xa + 2},${y - 10} L${xb - 2},${y - 10} L${xb - 2},${y - 2}" fill="none" stroke="${c}" stroke-width="2"/>${T((xa + xb) / 2, y - 15, b.text, `font-weight="800" font-size="14" fill="${c}"`)}`;
+    });
+    let txt = '';
+    r.segs.forEach((sg) => {
+      const xa = x0 + sg.a * k, w = (sg.b - sg.a) * k;
+      g += `<rect x="${xa}" y="${y}" width="${w}" height="${H}" rx="4" fill="${sg.ghost ? 'none' : sg.fill}" fill-opacity="${sg.ghost ? 0 : sg.light ? 0.3 : 0.85}" stroke="${sg.fill}" stroke-width="2" ${sg.ghost ? 'stroke-dasharray="6 4"' : ''}/>`;
+      if (sg.cross) g += `<path d="M${xa},${y} L${xa + w},${y + H} M${xa + w},${y} L${xa},${y + H}" stroke="${COL.hi}" stroke-width="2" opacity=".7"/>`;
+      if (sg.text) txt += T(xa + w / 2, y + 26, sg.text, `font-weight="800" font-size="15" ${sg.ghost || sg.light ? `fill="${sg.fill}"` : 'fill="#fff"'}`);
+    });
+    if (r.tens) for (let t = 10; t < r.tens; t += 10) g += `<line x1="${x0 + t * k}" y1="${y}" x2="${x0 + t * k}" y2="${y + H}" stroke="#fff" stroke-width="2" opacity=".9"/>`;
+    g += txt.replace(/<text /g, '<text paint-order="stroke" ');
+    (r.marks || []).forEach((m) => { g += `<line x1="${x0 + m.p * k}" y1="${y + H}" x2="${x0 + m.p * k}" y2="${y + H + 6}" stroke="currentColor"/>${T(x0 + m.p * k, y + H + 21, m.text, 'font-size="13"')}`; });
+    y += H + (r.marks?.length ? 30 : 10);
+  });
+  return svg(600, y, g, 'מודל פסים');
+}
+const pc = (p) => `${fmt(p)}%`;
+const stepBox = (list) => `<div class="m8-solve">${list.map(([t, pic], i) => `<div class="m8-sstep"><div class="m8-snum">${i + 1}</div><div class="m8-sbody"><p>${t}</p>${pic || ''}</div></div>`).join('')}</div>`;
+
+// how to solve each kind of percent-change exercise, step by step on a bar model
+function solveNew(s) {
+  const p = s.steps[0], N = s.N, V = R2(N * (1 + p / 100)), d = R2((N * Math.abs(p)) / 100), ten = R2(N / 10), up = p > 0, top = Math.max(100, 100 + p);
+  const base = { a: 0, b: 100, fill: COL.a, text: withU(s, N) };
+  return stepBox([
+    [`הערך שלפני השינוי הוא השלם: ${eq('100%')} = ${eq(withU(s, N))}.`, tape([{ segs: [base], marks: [{ p: 0, text: '0%' }, { p: 100, text: '100%' }] }], top)],
+    [`מחלקים אותו לעשרה חלקים: כל חלק ${eq('10%')} = ${eq(`${fmt(N)} ÷ 10 = ${fmt(ten)}`)} (ו-${eq('1%')} = ${eq(fmt(N / 100))}).`,
+      tape([{ segs: [{ ...base, text: '' }], tens: 100, above: [{ a: 0, b: 10, text: fmt(ten) }], marks: [{ p: 10, text: '10%' }, { p: 100, text: '100%' }] }], top)],
+    [up ? `${s.verbUp || 'עלייה'} של ${eq(pc(p))}: מוסיפים עוד ${eq(pc(p))}, כלומר ${eq(`${fmt(p / 10)} × ${fmt(ten)} = ${fmt(d)}`)}.` : `ירידה של ${eq(pc(-p))}: מורידים ${eq(pc(-p))}, כלומר ${eq(`${fmt(-p / 10)} × ${fmt(ten)} = ${fmt(d)}`)}.`,
+      tape([{ segs: up ? [{ ...base, text: '' }, { a: 100, b: 100 + p, fill: COL.c, text: `+${fmt(d)}` }] : [{ a: 0, b: 100 + p, fill: COL.a }, { a: 100 + p, b: 100, fill: COL.b, light: true, cross: true, text: `−${fmt(d)}` }], tens: 100,
+        marks: [{ p: 100, text: '100%' }, { p: 100 + p, text: pc(100 + p) }] }], top)],
+    [`הערך החדש הוא ${eq(pc(100 + p))} מהערך הקודם: ${eq(`${fmt(N)} ${up ? '+' : '−'} ${fmt(d)} = ${fmt(V)}`)}. בקיצור: ${eq(`${fmt(N)} × ${mul(p)} = ${fmt(V)}`)}.`,
+      tape([{ segs: [{ a: 0, b: 100 + p, fill: up ? COL.c : COL.b, text: withU(s, V) }], above: [{ a: 0, b: 100 + p, text: pc(100 + p), col: up ? COL.c : COL.b }], marks: [{ p: 0, text: '0%' }, { p: 100, text: '100%' }] }], top)],
+  ]);
+}
+function solveOrig(s) {
+  const p = s.steps[0], N = s.N, V = R2(N * (1 + p / 100)), now = 100 + p, top = Math.max(100, now), useTen = p % 10 === 0;
+  const part = useTen ? now / 10 : now, unitP = useTen ? 10 : 1, one = R2(V / part);
+  return stepBox([
+    [`מה שידוע הוא הערך <u>אחרי</u> השינוי. הוא לא ${eq('100%')}! אחרי ${p > 0 ? 'עלייה' : 'ירידה'} של ${eq(pc(Math.abs(p)))} הוא ${eq(pc(now))} מהערך המקורי.`,
+      tape([{ segs: [{ a: 0, b: 100, fill: COL.a, ghost: true, text: '?' }], marks: [{ p: 100, text: '100%' }] },
+        { segs: [{ a: 0, b: now, fill: p > 0 ? COL.c : COL.b, text: withU(s, V) }], marks: [{ p: now, text: pc(now) }] }], top)],
+    [`${eq(`${pc(now)} = ${fmt(V)}`)}. מחלקים כדי למצוא ${eq(pc(unitP))}: ${eq(`${fmt(V)} ÷ ${fmt(part)} = ${fmt(one)}`)}.`,
+      tape([{ segs: [{ a: 0, b: now, fill: p > 0 ? COL.c : COL.b }], tens: now, above: [{ a: 0, b: unitP, text: fmt(one) }], marks: [{ p: unitP, text: pc(unitP) }, { p: now, text: pc(now) }] }], top)],
+    [`השלם הוא ${eq('100%')}: ${eq(`${fmt(100 / unitP)} × ${fmt(one)} = ${fmt(N)}`)}. בקיצור: ${eq(`${fmt(V)} ÷ ${mul(p)} = ${fmt(N)}`)} (מחלקים בגורם, לא כופלים).`,
+      tape([{ segs: [{ a: 0, b: 100, fill: COL.a, text: withU(s, N) }], tens: 100, above: [{ a: 0, b: 100, text: '100%', col: COL.a }], marks: [{ p: now, text: `${pc(now)} = ${fmt(V)}` }] }], top)],
+    [`בודקים: ${eq(`${fmt(N)} × ${mul(p)} = ${fmt(V)}`)} ✓`, ''],
+  ]);
+}
+function solvePct(s) {
+  const p = s.steps[0], A = s.N, B = R2(A * (1 + p / 100)), d = R2(Math.abs(B - A)), top = Math.max(100, 100 + p), up = p > 0;
+  return stepBox([
+    [`מציירים את שני הערכים זה מתחת לזה. הערך <u>המקורי</u> (לפני) הוא ${eq('100%')}.`,
+      tape([{ segs: [{ a: 0, b: 100, fill: COL.a, text: withU(s, A) }], marks: [{ p: 100, text: '100%' }] }, { segs: [{ a: 0, b: 100 + p, fill: up ? COL.c : COL.b, text: withU(s, B) }], marks: [{ p: 100 + p, text: '?%' }] }], top)],
+    [`מוצאים את ההפרש: ${eq(`${fmt(Math.max(A, B))} − ${fmt(Math.min(A, B))} = ${fmt(d)}`)}.`,
+      tape([{ segs: up ? [{ a: 0, b: 100, fill: COL.a }, { a: 100, b: 100 + p, fill: COL.c, text: fmt(d) }] : [{ a: 0, b: 100 + p, fill: COL.a }, { a: 100 + p, b: 100, fill: COL.b, light: true, cross: true, text: fmt(d) }], marks: [{ p: 100, text: '100%' }] }], top)],
+    [`איזה חלק ההפרש מהערך <u>המקורי</u>? ${eq(`${fmt(d)} ÷ ${fmt(A)} = ${fmt(R2(d / A))}`)}, כלומר ${eq(pc(Math.abs(p)))}. (${eq(`${fmt(d)}/${fmt(A)} = ${fmt(Math.abs(p))}/100`)})`,
+      tape([{ segs: [{ a: 0, b: 100, fill: COL.a, light: true, text: fmt(A) }], tens: 100, above: [{ a: up ? 100 : 100 + p, b: up ? 100 + p : 100, text: `${fmt(d)} = ${pc(Math.abs(p))}`, col: up ? COL.c : COL.b }], marks: [{ p: 100, text: '100%' }] }], top)],
+    [`${up ? 'עלייה' : 'ירידה'} של ${eq(pc(Math.abs(p)))}. בדיקה: ${eq(`${fmt(A)} × ${mul(p)} = ${fmt(B)}`)} ✓ (מחלקים תמיד בערך שלפני השינוי, לא בערך החדש.)`, ''],
+  ]);
+}
+function solveTwo(s) {
+  const v = vals(s), [p1, p2] = s.steps, top = Math.max(100, ...v.map((x) => (100 * x) / v[0])), tot = R2(((v[2] - v[0]) / v[0]) * 100);
+  const back = s.find === 'back';
+  const rel = (x) => (100 * x) / v[0];
+  const row = (i, txt, above) => ({ segs: [{ a: 0, b: rel(v[i]), fill: i === 0 ? COL.a : s.steps[i - 1] > 0 ? COL.c : COL.b, text: txt ?? withU(s, v[i]) }], above, marks: [{ p: 100, text: i === 0 ? '100%' : '' }].filter((m) => m.text) });
+  return stepBox([
+    [`השינוי הראשון: ${p1 > 0 ? 'עלייה' : 'ירידה'} של ${eq(pc(Math.abs(p1)))} מ-${eq(fmt(v[0]))}: ${eq(`${fmt(v[0])} × ${mul(p1)} = ${fmt(v[1])}`)}.`,
+      tape([row(0), row(1, undefined, [{ a: 0, b: rel(v[1]), text: pc(100 + p1) }])], top)],
+    [`עכשיו ${eq(fmt(v[1]))} הוא השלם החדש (${eq('100%')} חדש)! השינוי השני מחושב ממנו, לא מ-${eq(fmt(v[0]))}.`,
+      tape([row(1, `${fmt(v[1])} = 100%`)], top)],
+    [back ? `כדי לחזור ל-${eq(fmt(v[2]))} מורידים ${eq(fmt(R2(v[1] - v[2])))}, ומחשבים מתוך ${eq(fmt(v[1]))}: ${eq(`${fmt(R2(v[1] - v[2]))} ÷ ${fmt(v[1])} = ${pc(Math.abs(p2))}`)}.`
+      : `השינוי השני: ${p2 > 0 ? 'עלייה' : 'ירידה'} של ${eq(pc(Math.abs(p2)))} מ-${eq(fmt(v[1]))}: ${eq(`${fmt(v[1])} × ${mul(p2)} = ${fmt(v[2])}`)}.`,
+      tape([row(1), row(2, undefined, [{ a: 0, b: rel(v[2]), text: pc(100 + p2) }])], top)],
+    [back ? `לכן ${eq(`+${pc(p1)}`)} ואז ${eq(`−${pc(Math.abs(p2))}`)} מחזירים לאותו ערך: האחוז של החזרה קטן יותר, כי השלם שלו גדול יותר.`
+      : `משווים להתחלה: ${eq(`${mul(p1)} × ${mul(p2)} = ${fmt(R2(v[2] / v[0]))}`)}, כלומר ${tot === 0 ? 'אותו ערך' : `${tot > 0 ? 'עלייה' : 'ירידה'} של ${eq(pc(Math.abs(tot)))}`} לעומת ההתחלה.`,
+      tape([row(0), row(2, undefined, [{ a: 0, b: rel(v[2]), text: pc(rel(v[2])) }])], top)],
+  ]);
+}
 export const PCHANGE_METHODS = [
+  { id: 'solve', name: 'איך פותרים', icon: '🪜', first: true,
+    render: (s) => {
+      const html = s.steps.length > 1 ? solveTwo(s) : s.find === 'orig' ? solveOrig(s) : s.find === 'pct' ? solvePct(s) : solveNew(s);
+      const kind = s.steps.length > 1 ? (s.find === 'back' ? 'חזרה לערך המקורי' : 'שני שינויים ברצף') : s.find === 'orig' ? 'מוצאים את הערך שלפני השינוי' : s.find === 'pct' ? 'מוצאים בכמה אחוזים השתנה' : 'מוצאים את הערך אחרי השינוי';
+      return { html, caption: `סוג התרגיל: <b>${kind}</b>. כל פס הוא כמות: ${eq('100%')} הוא תמיד הערך שלפני השינוי.` };
+    } },
   { id: 'bars', name: 'פסים לפני ואחרי', icon: '📊',
     render: (s) => {
       const v = vals(s), max = Math.max(...v), W = 380, x0 = 140;

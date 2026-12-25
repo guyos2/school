@@ -303,7 +303,7 @@ export const GEN2 = {
     return { text, fig: qfig(C, A, [p], [], [0]),
       parts: [choice('א', `${C.s}...`, [C.up, C.down], up ? C.up : C.down), num('ב', 'בכמה אחוזים?', Math.abs(p), '%')],
       steps: [`השינוי: $${fmt(B)} − ${fmt(A)} = ${fmt(R2(B - A))}$${U}.`, `משווים תמיד לערך המקורי: $${fmt(Math.abs(R2(B - A)))}/${fmt(A)} = ${fmt(Math.abs(p))}/100$`, `${up ? 'עלייה' : 'ירידה'} של $${fmt(Math.abs(p))}%$. (או: $${fmt(B)} ÷ ${fmt(A)} = ${fmt(R2(B / A))}$, כלומר $${fmt(R2((B / A) * 100))}%$ מהמקורי)`],
-      viz: pviz(C, A, [p]), vstart: 0 };
+      viz: pviz(C, A, [p], 'pct'), vstart: 0 };
   } },
   'q-cmp': { topic: 'pchange', name: 'מה גדול יותר?', make: (o = {}) => {
     let { a, b, c, d } = o;
