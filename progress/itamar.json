@@ -2609,6 +2609,54 @@
    "wrong": 0,
    "due": 1798216943845,
    "updated": 1798202543845
+  },
+  "m8:f-missing": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798217110095,
+   "updated": 1798202710095
+  },
+  "m8:f-list": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798217394385,
+   "updated": 1798202994385
+  },
+  "m8:f-rel": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1798203024177,
+   "updated": 1798203024177
+  },
+  "m8:f-back": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798217813408,
+   "updated": 1798203413408
+  },
+  "m8:f-pie-x": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1798203834242,
+   "updated": 1798203834242
+  },
+  "m8:f-add": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798218305223,
+   "updated": 1798203905223
   }
  },
  "sessions": [
@@ -3475,7 +3523,18 @@
    "total": 7,
    "correct": 6,
    "ms": 732414
+  },
+  {
+   "id": "414fe5f5-0ca2-4d5b-bf3c-ed7ac49c7a24",
+   "at": 1798204335407,
+   "mastered": 59,
+   "module": "math",
+   "part": "freq",
+   "unit": "2026-12-29-math",
+   "total": 6,
+   "correct": 4,
+   "ms": 1701622
   }
  ],
- "updated": 1798202622132
+ "updated": 1798204335407
 }
