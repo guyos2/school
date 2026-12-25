@@ -2553,6 +2553,62 @@
    "wrong": 0,
    "due": 1796067017423,
    "updated": 1796052617423
+  },
+  "m8:g-add": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216341931,
+   "updated": 1798201941931
+  },
+  "m8:g-corr": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216375264,
+   "updated": 1798201975264
+  },
+  "m8:g-result": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1798202099097,
+   "updated": 1798202099097
+  },
+  "m8:g-notation": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216631596,
+   "updated": 1798202231596
+  },
+  "m8:g-common": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216798529,
+   "updated": 1798202398529
+  },
+  "m8:g-calc": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216929446,
+   "updated": 1798202529446
+  },
+  "m8:g-which": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798216943845,
+   "updated": 1798202543845
   }
  },
  "sessions": [
@@ -3408,7 +3464,18 @@
    "total": 12,
    "correct": 7,
    "ms": 173552
+  },
+  {
+   "id": "686aef0f-407f-4ade-863a-f86a69b3269f",
+   "at": 1798202622132,
+   "mastered": 59,
+   "module": "math",
+   "part": "cong",
+   "unit": "2026-12-29-math",
+   "total": 7,
+   "correct": 6,
+   "ms": 732414
   }
  ],
- "updated": 1796052638613
+ "updated": 1798202622132
 }
