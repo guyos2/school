@@ -2713,6 +2713,30 @@
    "wrong": 0,
    "due": 1798221481396,
    "updated": 1798207081396
+  },
+  "m8:d-picto": {
+   "box": 2,
+   "seen": 2,
+   "right": 2,
+   "wrong": 0,
+   "due": 1798298688937,
+   "updated": 1798212288937
+  },
+  "m8:d-bar": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798226377037,
+   "updated": 1798211977037
+  },
+  "m8:d-pie": {
+   "box": 3,
+   "seen": 3,
+   "right": 2,
+   "wrong": 1,
+   "due": 1798471864202,
+   "updated": 1798212664202
   }
  },
  "sessions": [
@@ -3612,7 +3636,18 @@
    "total": 7,
    "correct": 6,
    "ms": 844530
+  },
+  {
+   "id": "da83c941-f992-42a5-b381-a1158e23b147",
+   "at": 1798212830470,
+   "mastered": 59,
+   "module": "math",
+   "part": "graphs",
+   "unit": "2026-12-29-math",
+   "total": 6,
+   "correct": 5,
+   "ms": 1104609
   }
  ],
- "updated": 1798207328663
+ "updated": 1798212830470
 }
