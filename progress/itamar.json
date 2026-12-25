@@ -2611,52 +2611,52 @@
    "updated": 1798202543845
   },
   "m8:f-missing": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1798217110095,
-   "updated": 1798202710095
+   "due": 1798292059161,
+   "updated": 1798205659161
   },
   "m8:f-list": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1798217394385,
-   "updated": 1798202994385
+   "wrong": 1,
+   "due": 1798205823395,
+   "updated": 1798205823395
   },
   "m8:f-rel": {
-   "box": 1,
-   "seen": 1,
-   "right": 0,
+   "box": 2,
+   "seen": 2,
+   "right": 1,
    "wrong": 1,
-   "due": 1798203024177,
-   "updated": 1798203024177
+   "due": 1798290858922,
+   "updated": 1798204458922
   },
   "m8:f-back": {
-   "box": 1,
-   "seen": 1,
-   "right": 1,
+   "box": 2,
+   "seen": 2,
+   "right": 2,
    "wrong": 0,
-   "due": 1798217813408,
-   "updated": 1798203413408
+   "due": 1798292097944,
+   "updated": 1798205697944
   },
   "m8:f-pie-x": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 0,
-   "wrong": 1,
-   "due": 1798203834242,
-   "updated": 1798203834242
+   "wrong": 2,
+   "due": 1798205404928,
+   "updated": 1798205404928
   },
   "m8:f-add": {
    "box": 1,
-   "seen": 1,
+   "seen": 2,
    "right": 1,
-   "wrong": 0,
-   "due": 1798218305223,
-   "updated": 1798203905223
+   "wrong": 1,
+   "due": 1798205518344,
+   "updated": 1798205518344
   }
  },
  "sessions": [
@@ -3534,7 +3534,18 @@
    "total": 6,
    "correct": 4,
    "ms": 1701622
+  },
+  {
+   "id": "6e0cabac-afc7-4e1d-b8bd-5ed12bc46933",
+   "at": 1798206091647,
+   "mastered": 59,
+   "module": "math",
+   "part": "freq",
+   "unit": "2026-12-29-math",
+   "total": 6,
+   "correct": 3,
+   "ms": 1753222
   }
  ],
- "updated": 1798204335407
+ "updated": 1798206091647
 }
