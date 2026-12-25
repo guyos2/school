@@ -159,7 +159,7 @@ export const CONG_METHODS = [
 // ================= percent change =================
 // spec: { t:'pchange', N (start value), steps:[signed percents], unit?, find?: 'new'|'orig'|'pct' }
 const vals = (s) => s.steps.reduce((a, p) => [...a, R2(a.at(-1) * (1 + p / 100))], [s.N]);
-const mul = (p) => fmt(R2(1 + p / 100));
+const mul = (p) => fmt(1 + p / 100);
 export const PCHANGE_METHODS = [
   { id: 'bars', name: 'פסים לפני ואחרי', icon: '📊',
     render: (s) => {
