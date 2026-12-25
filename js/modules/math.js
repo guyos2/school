@@ -1,30 +1,37 @@
-// מתמטיקה (Itamar, grade 8): review for the quiz on ratio, map scale, circles, percent, Pythagoras and corresponding angles.
-// Material: unit with "kind": "math" (content/units/itamar/2026-11-24-math.json): rules, traps and the class sheet
-// (each sheet item names a generator from mathGen.js with the sheet's own numbers). Practice draws fresh numbers.
-// Item keys m8:<skill> and m8:sheet:<id>. Session parts: <topic>, mix, sheet, mock (with score).
-// Views: menu, learn/<topic>, sheet[/<chapter>], practice/<topic|mix>, mock.
+// מתמטיקה (Itamar, grade 8): one menu per math unit. Units with "kind": "math" in content/units/<kid>/:
+// 2026-11-24-math.json (ratio, map scale, circles, percent, Pythagoras, angles) and 2026-12-29-math.json
+// (congruent triangles, percent, percent change, charts, frequency). A unit has `topics` (its chapters, in order;
+// the first unit has none and uses FIRST_TOPICS), rules, traps and `sheet` (each item names a generator from
+// mathGen.js with the class sheet's or the book's numbers, `src` says where it is from). Practice draws fresh numbers.
+// Item keys m8:<skill> and m8:sheet:<id>. Session parts: <topic>, mix, sheet, mock (with score, unit).
+// Views: [<unit id>/]menu, learn/<topic>, sheet[/<chapter>], practice/<topic|mix>, mock. No unit id → the newest unit.
 import { esc, shuffle, pick, PRAISE, viewSignal } from '../ui.js';
 import { getProgress, saveProgress, logSession } from '../store.js';
 import { review, pickSession, MASTERED_BOX } from '../srs.js';
-import { panel, tx, fmt } from '../viz/math.js';
-import { GEN, TOPICS, make, skillsOf } from './mathGen.js';
+import { panel, tx, fmt, figure } from '../viz/math.js';
+import { GEN, TOPICS, FIRST_TOPICS, make, skillsOf } from './mathGen.js';
 
 const cache = {};
-async function loadUnit(kidId) {
+// every math unit of the kid, newest first
+async function loadUnits(kidId) {
   cache[kidId] ??= fetch(`content/units/${kidId}/index.json`).then((r) => r.json())
     .then(({ units }) => Promise.all(units.map((f) => fetch(`content/units/${kidId}/${f}`).then((r) => r.json()))))
-    .then((all) => all.find((u) => u.kind === 'math') || null)
-    .catch(() => { cache[kidId] = undefined; return null; });
+    .then((all) => all.filter((u) => u.kind === 'math').sort((a, b) => b.date.localeCompare(a.date)))
+    .catch(() => { cache[kidId] = undefined; return []; });
   return cache[kidId];
 }
+const topicsOf = (U) => U.topics || FIRST_TOPICS;
+const LETTERS = 'אבגדהוזחטי';
+const chOf = (U, t) => LETTERS[topicsOf(U).indexOf(t)] || '';
+const topicEntries = (U) => topicsOf(U).map((id) => [id, TOPICS[id]]);
 
 // "Include the deeper questions (group A)": a per-device preference.
 const DEEP_KEY = 'school:m8:deep';
+const FIRST_UNIT = '2026-11-24-math'; // mock sessions logged before units had ids in the menu
 const getDeep = () => { try { return localStorage.getItem(DEEP_KEY) !== '0'; } catch { return true; } };
 const setDeep = (on) => { try { localStorage.setItem(DEEP_KEY, on ? '1' : '0'); } catch { /* ignore */ } };
 
-const CH = Object.fromEntries(Object.entries(TOPICS).map(([id, t]) => [t.ch, id]));
-const sheetItem = (it) => ({ ...make(it.gen, it.args), key: `m8:sheet:${it.id}`, sheet: it });
+const sheetItem = (U, it) => ({ ...make(it.gen, it.args), key: `m8:sheet:${it.id}`, sheet: it, ch: chOf(U, GEN[it.gen].topic) });
 const sheetTopic = (it) => GEN[it.gen].topic;
 const card = (href, icon, title, sub) => `<a class="card" href="${href}"><span class="card-icon">${icon}</span><span class="card-title">${title}</span><span class="card-sub">${sub}</span></a>`;
 const ruleHtml = (s) => tx(s);
@@ -51,14 +58,14 @@ function checkPart(p, vals) {
   return { ok: false };
 }
 const ansText = (p) => (p.kind === 'ratio' ? tx(`$${p.ans.join(' : ')}$`) : p.kind === 'frac' ? tx(`$${p.ans[0]}/${p.ans[1]}$`)
-  : p.kind === 'choice' ? esc(p.ans) : tx(`$${p.pre ? `${p.pre} ` : ''}${fmt(p.ans)}$`) + (p.unit ? ` ${esc(p.unit)}` : ''));
+  : p.kind === 'choice' ? `<bdi>${esc(p.ans)}</bdi>` : tx(`$${p.pre ? `${p.pre} ` : ''}${fmt(p.ans)}$`) + (p.unit ? ` ${esc(p.unit)}` : ''));
 
 function partHtml(p, i) {
   let input;
   if (p.kind === 'num') input = `${p.pre ? `<span class="m8-pre">${esc(p.pre)}</span>` : ''}<input class="m8-box" inputmode="decimal" autocomplete="off" data-i="${i}">`;
   else if (p.kind === 'ratio') input = p.ans.map(() => `<input class="m8-box m8-sm" inputmode="numeric" autocomplete="off" data-i="${i}">`).join('<b class="m8-colon">:</b>');
   else if (p.kind === 'frac') input = `<span class="m8-frac"><input class="m8-box m8-sm" inputmode="numeric" data-i="${i}"><i></i><input class="m8-box m8-sm" inputmode="numeric" data-i="${i}"></span>`;
-  else input = p.options.map((o) => `<button class="btn btn-soft m8-ch" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  else input = p.options.map((o) => `<button class="btn btn-soft m8-ch" data-i="${i}" data-v="${esc(o)}"><bdi>${esc(o)}</bdi></button>`).join('');
   return `<div class="m8-part" data-i="${i}">
     ${p.label || p.q ? `<span class="m8-plabel">${p.label ? `<b>${p.label}.</b> ` : ''}${tx(p.q || '')}</span>` : ''}
     <span class="m8-ans"><span class="m8-in" dir="ltr">${input}</span>${p.unit ? `<span class="m8-unit">${esc(p.unit)}</span>` : ''}</span>
@@ -70,7 +77,9 @@ const partValues = (root, i) => {
   return [...root.querySelectorAll(`.m8-box[data-i="${i}"]`)].map((x) => x.value);
 };
 const stepsHtml = (steps, n = steps.length) => `<ol class="m8-steps">${steps.slice(0, n).map((s) => `<li>${tx(s)}</li>`).join('')}</ol>`;
-const headHtml = (q) => `<div class="m8-head"><span class="m8-chip">${TOPICS[q.topic].icon} ${TOPICS[q.topic].title}</span>${q.sheet ? `<span class="m8-chip m8-sheet">📄 מהדף: פרק ${TOPICS[q.topic].ch}' שאלה ${esc(q.sheet.n)}</span>` : ''}${q.deep ? '<span class="m8-chip m8-deep">⭐ העמקה (הקבצה א\')</span>' : ''}</div>`;
+const figHtml = (q) => (q.fig ? figure(q.fig) : '');
+const sheetChip = (q) => (q.sheet.src ? `📖 ${esc(q.sheet.src)}` : `📄 מהדף: פרק ${q.ch}' שאלה ${esc(q.sheet.n)}`);
+const headHtml = (q) => `<div class="m8-head"><span class="m8-chip">${TOPICS[q.topic].icon} ${TOPICS[q.topic].title}</span>${q.sheet ? `<span class="m8-chip m8-sheet">${sheetChip(q)}</span>` : ''}${q.deep ? '<span class="m8-chip m8-deep">⭐ העמקה (הקבצה א\')</span>' : ''}</div>`;
 
 // ---------- the practice engine: one question (with its parts) at a time ----------
 // next(q) → a fresh question for a retry (new numbers) or the same one.
@@ -90,7 +99,7 @@ function runMath(outer, { back, questions, retry, onDone, kid }) {
       <div class="progress-bar"><div class="progress-fill" style="width:${(i / queue.length) * 100}%"></div></div>
       <div class="q-card m8-card">${headHtml(q)}
         ${q.retry ? '<p class="m8-retry">🔁 עוד אחת מאותו סוג, עם מספרים אחרים</p>' : ''}
-        <p class="m8-text">${tx(q.text)}</p>
+        <p class="m8-text">${tx(q.text)}</p>${figHtml(q)}
         <div class="m8-parts">${q.parts.map(partHtml).join('')}</div>
         <div id="hints"></div>
         <div class="q-feedback" id="fb"></div>
@@ -165,43 +174,46 @@ function finish(root, base, { right, total }, again, extra = '') {
 
 // ---------- routes ----------
 export async function renderMath(root, kid, [view = 'menu', ...args]) {
-  const base = `#/kid/${kid.id}/math`;
-  const U = await loadUnit(kid.id);
-  if (!U) { root.innerHTML = '<p class="subtitle">עוד אין חומר לנושא הזה.</p>'; return; }
-  if (view === 'learn') return learn(root, base, U, TOPICS[args[0]] ? args[0] : 'ratio');
+  const units = await loadUnits(kid.id);
+  if (!units.length) { root.innerHTML = '<p class="subtitle">עוד אין חומר לנושא הזה.</p>'; return; }
+  let U = units.find((u) => u.id === view);
+  if (U) [view = 'menu', ...args] = args; else U = units[0];
+  const base = `#/kid/${kid.id}/math/${U.id}`;
+  if (view === 'learn') return learn(root, base, U, topicsOf(U).includes(args[0]) ? args[0] : topicsOf(U)[0]);
   if (view === 'sheet') return args[0] ? runSheet(root, kid, base, U, decodeURIComponent(args[0])) : sheetMenu(root, kid, base, U);
   if (view === 'practice') return practice(root, kid, base, U, args[0] || 'mix');
   if (view === 'mock') return mockIntro(root, kid, base, U);
-  menu(root, kid, base, U);
+  menu(root, kid, base, U, units);
 }
 
-function allKeys(U) { return [...Object.keys(GEN).map((s) => `m8:${s}`), ...U.sheet.map((s) => `m8:sheet:${s.id}`)]; }
+function allKeys(U) { return [...skillsOf('mix', true, topicsOf(U)).map((s) => `m8:${s}`), ...U.sheet.map((s) => `m8:sheet:${s.id}`)]; }
 
-function menu(root, kid, base, U) {
+function menu(root, kid, base, U, units) {
   const p = getProgress(kid.id);
   const keys = allKeys(U);
   const known = keys.filter((k) => (p.items[k]?.box || 0) >= MASTERED_BOX).length;
-  const tests = p.sessions.filter((s) => s.module === 'math' && s.part === 'mock');
+  const tests = p.sessions.filter((s) => s.module === 'math' && s.part === 'mock' && (s.unit || FIRST_UNIT) === U.id);
   const deep = getDeep();
-  const weak = Object.keys(TOPICS).map((t) => {
+  const weak = topicsOf(U).map((t) => {
     const ks = skillsOf(t).map((s) => `m8:${s}`).filter((k) => p.items[k]);
     const wr = ks.reduce((a, k) => a + (p.items[k].wrong || 0), 0), all = ks.reduce((a, k) => a + (p.items[k].seen || 0), 0);
     return { t, rate: all ? wr / all : null };
   });
   const mark = (t) => { const w = weak.find((x) => x.t === t); return w.rate == null ? 'עוד לא תרגלתם' : w.rate > 0.34 ? 'כדאי לחזק 💪' : 'הולך טוב ✅'; };
   root.innerHTML = `
-    <h1 class="page-title">📐 מתמטיקה: חזרה לבוחן</h1>
+    <h1 class="page-title">📐 ${esc(U.title)}</h1>
     <p class="subtitle">${esc(U.source)}<br>בשליטה: ${known} מתוך ${keys.length}</p>
     <label class="m8-toggle"><input type="checkbox" id="deep" ${deep ? 'checked' : ''}> כולל שאלות העמקה ⭐ (הקבצה א')</label>
-    <h2 class="section">1. דף החזרה מהכיתה</h2>
-    <div class="cards">${card(`${base}/sheet`, '📄', 'דף החזרה', 'כל השאלות מהדף, אחת אחת, עם פתרון מלא')}</div>
-    <h2 class="section">2. ללמוד: כללים, דוגמה פתורה, ו-4 דרכים לראות</h2>
-    <div class="cards">${Object.entries(TOPICS).map(([id, t]) => card(`${base}/learn/${id}`, t.icon, t.title, `פרק ${t.ch}'`)).join('')}</div>
+    <h2 class="section">1. ${esc(U.sheetTitle || 'דף החזרה מהכיתה')}</h2>
+    <div class="cards">${card(`${base}/sheet`, U.sheetIcon || '📄', esc(U.sheetTitle || 'דף החזרה'), esc(U.sheetSub || 'כל השאלות מהדף, אחת אחת, עם פתרון מלא'))}</div>
+    <h2 class="section">2. ללמוד: כללים, דוגמה פתורה, וכמה דרכים לראות</h2>
+    <div class="cards">${topicEntries(U).map(([id, t]) => card(`${base}/learn/${id}`, t.icon, t.title, `פרק ${chOf(U, id)}'`)).join('')}</div>
     <h2 class="section">3. תרגול עם מספרים חדשים בכל פעם</h2>
     <div class="cards">${card(`${base}/practice/mix`, '🎯', 'תרגול מעורב', 'כל הנושאים, יותר ממה שעוד קשה')}
-      ${Object.entries(TOPICS).map(([id, t]) => card(`${base}/practice/${id}`, t.icon, t.title, mark(id))).join('')}</div>
+      ${topicEntries(U).map(([id, t]) => card(`${base}/practice/${id}`, t.icon, t.title, mark(id))).join('')}</div>
     <h2 class="section">4. מבחן</h2>
-    <div class="cards">${card(`${base}/mock`, '🏁', 'בוחן לדוגמה', `שאלה מכל פרק, ציון מתוך 100${tests.length ? `<br><small>אחרון: ${tests.at(-1).score}</small>` : ''}`)}</div>`;
+    <div class="cards">${card(`${base}/mock`, '🏁', 'בוחן לדוגמה', `שתי שאלות מכל פרק, ציון מתוך 100${tests.length ? `<br><small>אחרון: ${tests.at(-1).score}</small>` : ''}`)}</div>
+    ${units.length > 1 ? `<h2 class="section">חומר של מבחנים אחרים</h2><div class="cards">${units.filter((u) => u !== U).map((u) => card(`#/kid/${kid.id}/math/${u.id}`, '🗂️', esc(u.title), esc(u.date.split('-').reverse().join('.')))).join('')}</div>` : ''}`;
   root.querySelector('#deep').onchange = (e) => setDeep(e.target.checked);
 }
 
@@ -209,11 +221,12 @@ function menu(root, kid, base, U) {
 function learn(root, base, U, topic) {
   const T = TOPICS[topic];
   const skills = skillsOf(topic, false);
+  const tabs = topicEntries(U);
   let si = 0;
   root.innerHTML = `
     <a class="back" href="${base}">→ חזרה</a>
     <h1 class="page-title">${T.icon} ${T.title}</h1>
-    <div class="sc-tabs">${Object.entries(TOPICS).map(([id, t]) => `<a class="viz-tab ${id === topic ? 'active' : ''}" href="${base}/learn/${id}">${t.icon} ${t.title}</a>`).join('')}</div>
+    <div class="sc-tabs">${tabs.map(([id, t]) => `<a class="viz-tab ${id === topic ? 'active' : ''}" href="${base}/learn/${id}">${t.icon} ${t.title}</a>`).join('')}</div>
     <div class="panel wide m8-rules"><h2 class="m8-h">📌 מה צריך לדעת</h2><ul>${U.rules[topic].map((r) => `<li>${ruleHtml(r)}</li>`).join('')}</ul>
       <h2 class="m8-h">⚠️ מלכודות</h2><ul>${U.traps[topic].map((r) => `<li>${ruleHtml(r)}</li>`).join('')}</ul></div>
     <h2 class="section">דוגמה פתורה</h2>
@@ -223,7 +236,7 @@ function learn(root, base, U, topic) {
   let pn = null;
   const draw = () => {
     const q = make(skills[si % skills.length]);
-    root.querySelector('#ex').innerHTML = `<p class="m8-text">${tx(q.text)}</p>
+    root.querySelector('#ex').innerHTML = `<p class="m8-text">${tx(q.text)}</p>${figHtml(q)}
       <ul class="m8-exparts">${q.parts.map((p) => `<li>${p.label ? `<b>${p.label}.</b> ` : ''}${tx(p.q || '')} ${p.q ? '→' : ''} <b>${ansText(p)}</b></li>`).join('')}</ul>
       <p class="m8-h3">איך פותרים:</p>${stepsHtml(q.steps)}`;
     if (pn) pn.set(q.viz); else pn = panel(root.querySelector('#viz'), q.viz, 0);
@@ -237,20 +250,20 @@ function sheetMenu(root, kid, base, U) {
   const p = getProgress(kid.id), deep = getDeep();
   root.innerHTML = `
     <a class="back" href="${base}">→ חזרה</a>
-    <h1 class="page-title">📄 דף החזרה</h1>
-    <p class="subtitle">השאלות מהדף עם המספרים של המורה. כל טעות מראה פתרון מלא וציור, ואז מנסים שאלה דומה.</p>
-    <div class="cards">${card(`${base}/sheet/all`, '📄', 'כל הדף', `${U.sheet.filter((s) => deep || !GEN[s.gen].deep).length} שאלות לפי הסדר`)}
-      ${Object.entries(TOPICS).map(([id, t]) => {
+    <h1 class="page-title">${U.sheetIcon || '📄'} ${esc(U.sheetTitle || 'דף החזרה')}</h1>
+    <p class="subtitle">${esc(U.sheetIntro || 'השאלות מהדף עם המספרים של המורה.')} כל טעות מראה פתרון מלא וציור, ואז מנסים שאלה דומה.</p>
+    <div class="cards">${card(`${base}/sheet/all`, U.sheetIcon || '📄', 'הכול', `${U.sheet.filter((s) => deep || !GEN[s.gen].deep).length} שאלות לפי הסדר`)}
+      ${topicEntries(U).map(([id, t]) => {
         const its = U.sheet.filter((s) => sheetTopic(s) === id && (deep || !GEN[s.gen].deep));
         const done = its.filter((s) => (p.items[`m8:sheet:${s.id}`]?.right || 0) > 0).length;
-        return card(`${base}/sheet/${t.ch}`, t.icon, `פרק ${t.ch}': ${t.title}`, `${done} מתוך ${its.length} נפתרו נכון`);
+        return its.length ? card(`${base}/sheet/${chOf(U, id)}`, t.icon, `פרק ${chOf(U, id)}': ${t.title}`, `${done} מתוך ${its.length} נפתרו נכון`) : '';
       }).join('')}</div>`;
 }
 function runSheet(root, kid, base, U, ch) {
   const deep = getDeep();
-  const topic = CH[ch];
+  const topic = topicsOf(U)[LETTERS.indexOf(ch)];
   const items = U.sheet.filter((s) => (ch === 'all' || sheetTopic(s) === topic) && (deep || !GEN[s.gen].deep));
-  runMath(root, { kid, back: `${base}/sheet`, questions: items.map(sheetItem), retry: (q) => make(q.skill),
+  runMath(root, { kid, back: `${base}/sheet`, questions: items.map((it) => sheetItem(U, it)), retry: (q) => make(q.skill),
     onDone: (r) => {
       logSession(kid.id, { module: 'math', part: 'sheet', unit: U.id, total: r.total, correct: r.right, ms: r.ms });
       finish(root, base, r, () => runSheet(root, kid, base, U, ch));
@@ -259,8 +272,8 @@ function runSheet(root, kid, base, U, ch) {
 
 // ---------- practice ----------
 function practice(root, kid, base, U, topic) {
-  if (topic !== 'mix' && !TOPICS[topic]) topic = 'mix';
-  const skills = skillsOf(topic, getDeep());
+  if (topic !== 'mix' && !topicsOf(U).includes(topic)) topic = 'mix';
+  const skills = skillsOf(topic, getDeep(), topicsOf(U));
   const keys = skills.map((s) => `m8:${s}`);
   const n = topic === 'mix' ? 10 : Math.min(8, Math.max(6, skills.length));
   let chosen = pickSession(getProgress(kid.id).items, shuffle(keys), n, { maxNew: topic === 'mix' ? 5 : 8 });
@@ -274,29 +287,30 @@ function practice(root, kid, base, U, topic) {
 }
 
 // ---------- mock quiz ----------
-function buildMock(deep) {
+function buildMock(deep, topics) {
   const qs = [];
-  for (const t of Object.keys(TOPICS)) {
-    const basic = skillsOf(t, false).filter((s) => !GEN[s].deep);
+  for (const t of topics) {
+    const basic = skillsOf(t, false).filter((s) => !GEN[s].deep), hard = skillsOf(t).filter((s) => GEN[s].deep);
     qs.push(make(pick(basic)));
-    if (deep) qs.push(make(pick(skillsOf(t).filter((s) => GEN[s].deep))));
-    else qs.push(make(pick(basic.filter((s) => s !== qs.at(-1).skill))));
+    if (deep && hard.length) qs.push(make(pick(hard)));
+    else qs.push(make(pick(basic.filter((s) => s !== qs.at(-1).skill).concat(basic.length > 1 ? [] : basic))));
   }
   return qs;
 }
 function mockIntro(root, kid, base, U) {
-  const tests = getProgress(kid.id).sessions.filter((s) => s.module === 'math' && s.part === 'mock');
+  const tests = getProgress(kid.id).sessions.filter((s) => s.module === 'math' && s.part === 'mock' && (s.unit || FIRST_UNIT) === U.id);
   const deep = getDeep();
+  const names = topicEntries(U).map(([, t]) => t.title);
   root.innerHTML = `
     <a class="back" href="${base}">→ חזרה</a>
     <h1 class="page-title">🏁 בוחן לדוגמה</h1>
     <div class="panel">
-      <p>שש פרקים כמו בדף: יחס ופרופורציה, קנה מידה, מעגל ועיגול, אחוזים, פיתגורס וזוויות מתאימות. שתי שאלות בכל פרק${deep ? ', אחת מהן שאלת העמקה ⭐' : ''}.</p>
+      <p>${names.length} פרקים: ${names.slice(0, -1).join(', ')} ו${names.at(-1)}. שתי שאלות בכל פרק${deep ? ', ובפרקים שיש בהם, אחת מהן שאלת העמקה ⭐' : ''}.</p>
       <p>אין משוב באמצע. כדאי לפתור על דף ולהקליד את התשובות. בסוף מקבלים ציון מתוך 100, ציון לכל פרק, וכל טעות עם פתרון מלא וציור. כל בוחן נבנה מחדש עם מספרים אחרים.</p>
       ${tests.length ? `<p class="muted">בחנים קודמים: ${tests.slice(-5).map((s) => s.score).join(' · ')}</p>` : ''}
       <div class="row-center"><button class="btn btn-big" id="start">מתחילים ✍️</button></div>
     </div>`;
-  root.querySelector('#start').onclick = () => runMock(root, kid, base, U, buildMock(deep));
+  root.querySelector('#start').onclick = () => runMock(root, kid, base, U, buildMock(deep, topicsOf(U)));
 }
 function runMock(outer, kid, base, U, qs) {
   const begin = Date.now();
@@ -305,9 +319,9 @@ function runMock(outer, kid, base, U, qs) {
   let confirm = false, lastTopic = '';
   root.innerHTML = `<a class="back" href="${base}">→ חזרה</a><h1 class="page-title">🏁 בוחן לדוגמה</h1>
     ${qs.map((q, n) => {
-      const head = q.topic !== lastTopic ? `<h2 class="mt-task">פרק ${TOPICS[q.topic].ch}': ${TOPICS[q.topic].title}</h2>` : '';
+      const head = q.topic !== lastTopic ? `<h2 class="mt-task">פרק ${chOf(U, q.topic)}': ${TOPICS[q.topic].title}</h2>` : '';
       lastTopic = q.topic;
-      return `${head}<div class="mt-q m8-mq" data-q="${n}"><p class="m8-text"><b>${n + 1}.</b> ${q.deep ? '<span class="m8-chip m8-deep">⭐ העמקה</span> ' : ''}${tx(q.text)}</p>
+      return `${head}<div class="mt-q m8-mq" data-q="${n}"><p class="m8-text"><b>${n + 1}.</b> ${q.deep ? '<span class="m8-chip m8-deep">⭐ העמקה</span> ' : ''}${tx(q.text)}</p>${figHtml(q)}
         <div class="m8-parts">${q.parts.map((p, k) => partHtml(p, `${n}-${k}`)).join('')}</div></div>`;
     }).join('')}
     <p class="subtitle" id="msg"></p>
@@ -347,8 +361,8 @@ function mockResults(outer, kid, base, U, qs, vals, ms) {
       <p class="subtitle">${good} תשובות נכונות מתוך ${all} · ${Math.max(1, Math.round(ms / 6e4))} דקות</p></div>
     <div class="kpis">${Object.entries(by).map(([t, b]) => `<div class="kpi"><span class="kpi-num">${b.good}<small>/${b.all}</small></span><span class="kpi-label">${TOPICS[t].icon} ${TOPICS[t].title}</span></div>`).join('')}</div>
     ${wrong.length ? `<h2 class="section">הטעויות, עם פתרון מלא</h2><div class="mt-review">${wrong.map(({ q, n, r }) => `
-      <div class="mt-mistake"><p class="m8-text"><b>${n + 1}.</b> ${tx(q.text)}</p>
-        <ul class="m8-exparts">${q.parts.map((p, k) => `<li class="${r[k].ok ? 'ok' : 'no'}">${p.label ? `<b>${p.label}.</b> ` : ''}${tx(p.q || '')} ${r[k].ok ? '✓' : `✗ ${r[k].empty ? 'לא עניתם' : esc(vals[n][k].join(p.kind === 'ratio' ? ' : ' : p.kind === 'frac' ? '/' : ''))} · ✓ ${ansText(p)}${r[k].note ? ` <small>(${r[k].note})</small>` : ''}`}</li>`).join('')}</ul>
+      <div class="mt-mistake"><p class="m8-text"><b>${n + 1}.</b> ${tx(q.text)}</p>${figHtml(q)}
+        <ul class="m8-exparts">${q.parts.map((p, k) => `<li class="${r[k].ok ? 'ok' : 'no'}">${p.label ? `<b>${p.label}.</b> ` : ''}${tx(p.q || '')} ${r[k].ok ? '✓' : `✗ ${r[k].empty ? 'לא עניתם' : `<bdi>${esc(vals[n][k].join(p.kind === 'ratio' ? ' : ' : p.kind === 'frac' ? '/' : ''))}</bdi>`} · ✓ ${ansText(p)}${r[k].note ? ` <small>(${r[k].note})</small>` : ''}`}</li>`).join('')}</ul>
         ${stepsHtml(q.steps)}<div class="m8-mviz" data-n="${n}"></div></div>`).join('')}</div>` : '<p class="subtitle">🎉 אין אף טעות!</p>'}
     <div class="row-center"><button class="btn btn-big" id="again">בוחן נוסף</button><a class="btn btn-soft" href="${base}">לתפריט 📐</a></div>`;
   window.scrollTo(0, 0);

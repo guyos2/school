@@ -973,6 +973,32 @@ button.back { border: 0; background: none; font: inherit; cursor: pointer; }
 .m8-triples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 20px; }
 .m8-triples span { padding: 4px 12px; border-radius: 10px; background: var(--bg); }
 .m8-triples span.m8-on { background: #fde047; color: #1f1b3a; outline: 3px solid #ca8a04; }
+.m8-fig { margin: 4px 0 12px; overflow-x: auto; }
+.m8-fig .m8-svg { max-width: 560px; margin: 0 auto; display: block; }
+/* second math unit: congruence, percent change, charts and frequency tables */
+.m8-ctab td.m8-why { background: none; font-size: 14px; font-weight: 600; color: var(--muted); text-align: start; }
+.m8-ctab tr.m8-on td:not(.m8-why) { background: #fde047; color: #1f1b3a; }
+.m8-thms { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.m8-thm { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 14px; border: 3px solid var(--line); min-width: 180px; }
+.m8-thm b { font-size: 22px; } .m8-thm.m8-on { border-color: #ca8a04; background: #fef9c3; color: #1f1b3a; }
+.m8-mini { width: 150px; height: 96px; }
+.m8-grid i.off { background: var(--line); opacity: .35; outline: 2px dashed #ef4444; outline-offset: -3px; }
+.m8-grid i.on2 { background: #10b981; }
+.m8-extra { margin-top: 6px; }
+.m8-picto { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+.m8-picto th { padding: 4px 10px; background: var(--bg); border-radius: 8px; white-space: nowrap; }
+.m8-picto td { padding: 4px 8px; font-size: 24px; letter-spacing: 2px; text-align: start; direction: ltr; }
+.m8-picto tr.m8-on th { background: #fde047; color: #1f1b3a; }
+.m8-half { display: inline-block; width: .55em; overflow: hidden; vertical-align: bottom; }
+.m8-piewrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.m8-piewrap .m8-svg { max-width: 300px; }
+.m8-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-weight: 600; }
+.m8-piewrap .m8-legend { flex-direction: column; align-items: flex-start; }
+.m8-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-inline-end: 6px; vertical-align: middle; }
+.m8-ftab th, .m8-ftab td { white-space: nowrap; }
+.m8-ftab th.m8-hi { background: #fde047; color: #1f1b3a; border-radius: 8px; }
+.m8-strip { display: flex; height: 44px; border-radius: 10px; overflow: hidden; margin: 6px auto 10px; max-width: 560px; direction: ltr; }
+.m8-strip span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; min-width: 2px; }
 /* settings: English voice choice */
 .voice-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .voice-row .voice-pick { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; text-align: start; }

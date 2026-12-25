@@ -4,6 +4,7 @@
 // Text uses $…$ for math (rendered LTR by tx() in viz/math.js).
 import { fmt, gcd } from '../viz/math.js';
 import { shuffle, pick } from '../ui.js';
+import { GEN2, TOPICS2 } from './mathGen2.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const R2 = (n) => Math.round(n * 100) / 100;
@@ -21,7 +22,10 @@ export const TOPICS = {
   percent: { title: 'אחוזים', icon: '💯', ch: 'ד' },
   pyth: { title: 'משפט פיתגורס', icon: '📐', ch: 'ה' },
   angles: { title: 'זוויות מתאימות', icon: '📏', ch: 'ו' },
+  ...TOPICS2,
 };
+// The first unit (24.11) lists no topics: these are its chapters.
+export const FIRST_TOPICS = ['ratio', 'scale', 'circle', 'percent', 'pyth', 'angles'];
 
 export const GEN = {
   // ---------------- ratio ----------------
@@ -367,6 +371,8 @@ export const GEN = {
   } },
 };
 
+Object.assign(GEN, GEN2);
+
 function tri() {
   const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]]);
   return Math.random() < 0.5 ? [a, b, c] : [b, a, c];
@@ -378,5 +384,6 @@ export function make(skill, args) {
   const q = g.make(args ? { ...args } : {});
   return { skill, key: `m8:${skill}`, topic: g.topic, deep: !!g.deep, ...q };
 }
-export const skillsOf = (topic, deep = true) => Object.keys(GEN).filter((k) => (topic === 'mix' || GEN[k].topic === topic) && (deep || !GEN[k].deep));
+// topics: the unit's chapters, so that "mix" stays inside the unit.
+export const skillsOf = (topic, deep = true, topics = FIRST_TOPICS) => Object.keys(GEN).filter((k) => (topic === 'mix' ? topics.includes(GEN[k].topic) : GEN[k].topic === topic) && (deep || !GEN[k].deep));
 export { shuffle };
