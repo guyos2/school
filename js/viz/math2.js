@@ -157,9 +157,10 @@ export const CONG_METHODS = [
 ];
 
 // ================= percent change =================
-// spec: { t:'pchange', N (start value), steps:[signed percents], unit?, find?: 'new'|'orig'|'pct' }
+// spec: { t:'pchange', N (start value), steps:[signed percents], unit? (ש"ח, ספרים…), icon? (emoji of the quantity), find?: 'new'|'orig'|'pct' }
 const vals = (s) => s.steps.reduce((a, p) => [...a, R2(a.at(-1) * (1 + p / 100))], [s.N]);
 const mul = (p) => fmt(1 + p / 100);
+const withU = (s, x) => `${fmt(x)}${s.unit ? ` ${s.unit}` : ''}`;
 export const PCHANGE_METHODS = [
   { id: 'bars', name: 'פסים לפני ואחרי', icon: '📊',
     render: (s) => {
@@ -173,7 +174,7 @@ export const PCHANGE_METHODS = [
       }).join('');
       const one = (s.N / max) * W;
       return { html: svg(600, 30 + v.length * 54, `${rows}<line x1="${x0 + one}" y1="10" x2="${x0 + one}" y2="${20 + v.length * 54}" stroke="${COL.a}" stroke-dasharray="5 4"/>`, 'פסים'),
-        caption: `הקו המקווקו הוא הערך ההתחלתי (${eq('100%')}). עלייה מאריכה את הפס, ירידה מקצרת. האחוז הסגול: כמה זה מתוך הערך ההתחלתי.${s.steps.length > 1 ? ' שימו לב: כל שינוי מחושב מהערך שלפניו, לא מההתחלה.' : ''}` };
+        caption: `${s.unit ? `הערכים ב${s.unit}. ` : ''}הקו המקווקו הוא הערך ההתחלתי (${eq('100%')}). עלייה מאריכה את הפס, ירידה מקצרת. האחוז הסגול: כמה זה מתוך הערך ההתחלתי.${s.steps.length > 1 ? ' שימו לב: כל שינוי מחושב מהערך שלפניו, לא מההתחלה.' : ''}` };
     } },
   { id: 'mult', name: 'כופלים בגורם', icon: '✖️',
     render: (s) => {
@@ -201,6 +202,45 @@ export const PCHANGE_METHODS = [
       return { html: `<div class="m8-grid">${cells}</div>${extra}`,
         caption: p > 0 ? `100 משבצות כחולות הן הערך המקורי. מוסיפים עוד ${eq(p)} משבצות ירוקות: ביחד ${eq(`${100 + p}%`)}. כל משבצת שווה ${eq(fmt(s.N / 100))}.`
           : `100 משבצות הן הערך המקורי. מוחקים ${eq(-p)} משבצות ונשארות ${eq(100 + p)}, כלומר ${eq(`${100 + p}%`)}. כל משבצת שווה ${eq(fmt(s.N / 100))}.` };
+    } },
+  { id: 'icons', name: 'עשר חבילות', icon: '📦', ok: (s) => s.steps.length === 1 && s.steps[0] % 5 === 0 && s.steps[0] >= -100 && s.steps[0] <= 150,
+    render: (s) => {
+      const p = s.steps[0], ic = s.icon || '📦', one = R2(s.N / 10), after = R2(s.N * (1 + p / 100));
+      const cell = (cls, half) => `<span class="m8-ic ${cls}">${half ? `<span class="m8-half">${ic}</span>` : ic}</span>`;
+      const keep = (100 + p) / 10; // packs left when going down (may end in .5)
+      const base = Array.from({ length: 10 }, (_, i) => (p < 0 && i >= keep ? cell('off') : p < 0 && i + 1 > keep ? cell('', true) + '' : cell(''))).join('');
+      const add = p / 10, extra = p > 0 ? Array.from({ length: Math.ceil(add) }, (_, i) => cell('new', i + 1 > add)).join('') : '';
+      const orig = s.find === 'orig';
+      return { html: `<div class="m8-icrow">${base}${extra ? `<span class="m8-icplus">+</span>${extra}` : ''}</div>
+        <p class="m8-note">${orig ? `${eq(`${100 + p}%`)} = ${eq(withU(s, after))}, כלומר ${eq(fmt(keep))} חבילות` : `כל ${ic} = ${eq('10%')} = ${eq(withU(s, one))}`}</p>`,
+        caption: orig
+          ? `הערך המקורי מחולק לעשר חבילות שוות (כל אחת ${eq('10%')}). אחרי השינוי יש ${eq(fmt(keep))} חבילות, והן ${eq(withU(s, after))}. לכן חבילה אחת = ${eq(`${fmt(after)} ÷ ${fmt(keep)} = ${fmt(one)}`)}, ועשר חבילות = ${eq(withU(s, s.N))}.`
+          : `מחלקים את ${eq(withU(s, s.N))} לעשר חבילות שוות: כל אחת ${eq('10%')} = ${eq(withU(s, one))}. ${p > 0 ? `עלייה של ${eq(`${p}%`)} מוסיפה ${eq(fmt(add))} חבילות ירוקות` : `ירידה של ${eq(`${-p}%`)} מורידה ${eq(fmt(-p / 10))} חבילות`}: ${eq(`${fmt(keep)} × ${fmt(one)} = ${fmt(after)}`)}.` };
+    } },
+];
+
+// ================= the figure drawn with a percent-change question (never shows the answer) =================
+// spec: { t:'pq', N, steps, unit?, icon?, hide:[value indices shown as ?], hideP:[step indices shown as ?%], names?:[row labels] }
+export const PQ_METHODS = [
+  { id: 'fig', name: 'לפני ואחרי', icon: '📊',
+    render: (s) => {
+      const v = vals(s), max = Math.max(...v), W = 330, x0 = 210, gap = 74, ic = s.icon || '';
+      const name = (i) => s.names?.[i] || (i === 0 ? 'לפני' : v.length > 2 ? `אחרי שינוי ${i}` : 'אחרי');
+      let g = '';
+      v.forEach((x, i) => {
+        const y = 14 + i * gap, w = Math.max(56, (x / max) * W), hid = s.hide?.includes(i);
+        const col = i === 0 ? COL.a : s.steps[i - 1] > 0 ? COL.c : COL.b;
+        g += `<rect x="${x0}" y="${y}" width="${w}" height="38" rx="8" fill="${col}" opacity="${hid ? 0.2 : 0.85}" ${hid ? `stroke="${col}" stroke-width="2" stroke-dasharray="6 4"` : ''}/>
+          ${T(x0 + w / 2, y + 26, hid ? '?' : esc(withU(s, x)), `font-weight="800" ${hid ? `fill="${col}" font-size="22"` : 'fill="#fff"'}`)}
+          ${T(x0 - 80, y + 25, `${ic ? `${ic} ` : ''}${esc(name(i))}`, 'font-weight="700" font-size="14"')}`;
+        if (i < v.length - 1) {
+          const p = s.steps[i], hp = s.hideP?.includes(i), yy = y + 38 + (gap - 38) / 2;
+          g += `<path d="M${x0 + 18},${y + 42} L${x0 + 18},${y + gap - 6}" stroke="currentColor" stroke-width="2" marker-end="url(#pqa)"/>
+            ${T(x0 + 64, yy + 5, hp ? '?%' : `${p > 0 ? '+' : '−'}${fmt(Math.abs(p))}%`, `font-weight="800" fill="${hp ? COL.d : p > 0 ? COL.c : COL.b}"`)}`;
+        }
+      });
+      const defs = '<defs><marker id="pqa" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor"/></marker></defs>';
+      return { html: svg(560, 14 + (v.length - 1) * gap + 50, defs + g, 'לפני ואחרי השינוי'), caption: '' };
     } },
 ];
 

@@ -111,6 +111,33 @@ const TPL = {
 const tplSpec = (T, g, thm) => ({ t: 'cong', pts: T.pts, tris: T.tris, shared: T.shared, W: T.W, H: T.H, lab: T.lab, three: true, given: g, thm });
 const givenText = (T, g) => g.filter((e) => !e.why).map((e) => `$${eqOf(T.tris[0], T.tris[1], e, true)}$`).join(', ');
 
+
+// Quantities a percent change can happen to (not only prices). s = the quantity's name in the sentence, f = feminine,
+// up/down = past verbs, u = unit after a number in the text and the answer, int = whole numbers only, Ns = start values.
+const CTX = {
+  price: { icon: '🏷️', s: 'המחיר', start: (N) => `מחירו של מוצר היה ${fmt(N)} ש"ח.`, up: 'עלה', down: 'ירד', upN: 'התייקר', downN: 'הוזל', u: 'ש"ח', qNew: 'מה המחיר החדש?', qOrig: 'מה היה המחיר לפני השינוי?', Ns: [40, 60, 80, 120, 150, 200, 240, 260, 300, 500, 800] },
+  num: { icon: '🔢', s: 'המספר', start: (N) => `נתון המספר $${fmt(N)}$.`, up: 'גדל', down: 'קטן', u: '', qNew: 'מה המספר שהתקבל?', qOrig: 'מה היה המספר בהתחלה?', Ns: [20, 30, 40, 50, 80, 120, 200] },
+  books: { icon: '📚', s: 'מספר הספרים בספרייה', start: (N) => `בספרייה היו ${fmt(N)} ספרים.`, up: 'גדל', down: 'קטן', u: 'ספרים', int: true, qNew: 'כמה ספרים יש עכשיו?', qOrig: 'כמה ספרים היו בספרייה לפני השינוי?', Ns: [200, 240, 400, 500, 600, 800, 1200] },
+  pupils: { now: 'השנה', icon: '🧑‍🎓', s: 'מספר התלמידים בבית הספר', start: (N) => `בבית ספר למדו בשנה שעברה ${fmt(N)} תלמידים.`, up: 'גדל', down: 'קטן', u: 'תלמידים', int: true, qNew: 'כמה תלמידים לומדים השנה?', qOrig: 'כמה תלמידים למדו בשנה שעברה?', Ns: [300, 400, 500, 600, 800, 1000] },
+  visitors: { now: 'החודש', icon: '🎟️', s: 'מספר המבקרים במוזיאון', start: (N) => `בחודש שעבר ביקרו במוזיאון ${fmt(N)} מבקרים.`, up: 'גדל', down: 'קטן', u: 'מבקרים', int: true, qNew: 'כמה מבקרים היו החודש?', qOrig: 'כמה מבקרים היו בחודש שעבר?', Ns: [1200, 1500, 2000, 2400, 3000, 5000] },
+  apples: { now: 'השנה', icon: '🍎', s: 'משקל התפוחים שנקטפו', start: (N) => `בשנה שעברה נקטפו במטע ${fmt(N)} ק"ג תפוחים.`, up: 'גדל', down: 'קטן', u: 'ק"ג', qNew: 'כמה ק"ג תפוחים נקטפו השנה?', qOrig: 'כמה ק"ג נקטפו בשנה שעברה?', Ns: [400, 500, 800, 1000, 1200, 2000] },
+  water: { icon: '💧', s: 'כמות המים במיכל', f: true, start: (N) => `במיכל היו ${fmt(N)} ליטר מים.`, up: 'גדלה', down: 'קטנה', u: 'ליטר', qNew: 'כמה ליטר מים יש עכשיו במיכל?', qOrig: 'כמה ליטר מים היו במיכל בהתחלה?', Ns: [40, 60, 80, 120, 200, 500] },
+  plant: { icon: '🌱', s: 'גובה הצמח', start: (N) => `גובהו של צמח היה ${fmt(N)} ס"מ.`, up: 'גדל', down: 'קטן', u: 'ס"מ', onlyUp: true, qNew: 'מה גובה הצמח עכשיו?', qOrig: 'מה היה גובה הצמח בהתחלה?', Ns: [20, 30, 40, 50, 60, 80] },
+  town: { now: 'היום', icon: '🏘️', s: 'מספר התושבים ביישוב', start: (N) => `ביישוב גרו לפני חמש שנים ${fmt(N)} תושבים.`, up: 'גדל', down: 'קטן', u: 'תושבים', int: true, qNew: 'כמה תושבים גרים ביישוב היום?', qOrig: 'כמה תושבים גרו ביישוב לפני חמש שנים?', Ns: [2000, 2500, 4000, 5000, 8000] },
+  salary: { icon: '💼', s: 'המשכורת', f: true, start: (N) => `משכורתה של יעל הייתה ${fmt(N)} ש"ח.`, up: 'עלתה', down: 'ירדה', u: 'ש"ח', onlyUp: true, qNew: 'מה משכורתה עכשיו?', qOrig: 'מה הייתה משכורתה לפני השינוי?', Ns: [6000, 7000, 8000, 9000, 10000] },
+  run: { now: 'השבוע', icon: '🏃', s: 'המרחק שרץ נועם', start: (N) => `בשבוע שעבר רץ נועם ${fmt(N)} ק"מ.`, up: 'גדל', down: 'קטן', u: 'ק"מ', qNew: 'כמה ק"מ רץ השבוע?', qOrig: 'כמה ק"מ רץ בשבוע שעבר?', Ns: [10, 20, 30, 40, 50] },
+};
+const CTX_ST = ['price', 'num', 'books', 'salary']; // the old `st` numbers in sheet args
+const ctxOf = (o, skip = []) => CTX[o.c || (o.st != null ? CTX_ST[o.st] : null) || pick(Object.keys(CTX).filter((k) => !skip.includes(k)))];
+const isPrice = (C) => C.u === 'ש"ח';
+const verb = (C, p) => (p > 0 ? C.up : C.down);
+const pctOK = (C, p) => !(C.onlyUp && p < 0);
+const wholeOK = (C, ...xs) => (C.int ? xs.every((x) => Math.abs(x - Math.round(x)) < 1e-9) : xs.every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-7));
+const isNow = (C) => (C.f ? 'היא' : 'הוא');
+const qfig = (C, N, steps, hide, hideP) => ({ t: 'pq', N, steps, unit: C.u, icon: C.icon, hide, hideP });
+const pviz = (C, N, steps, find) => ({ t: 'pchange', N, steps, unit: C.u, icon: C.icon, find });
+const PS1 = [5, 10, 15, 20, 25, 30, 40, 50, -5, -10, -15, -20, -25, -30, -35, -40, -50];
+
 export const GEN2 = {
   // ---------------- congruent triangles ----------------
   'g-corr': { topic: 'cong', name: 'התאמה בין צלעות וזוויות', make: (o = {}) => {
@@ -247,35 +274,36 @@ export const GEN2 = {
       viz: { t: 'pchange', N: 100, steps: [pp] }, vstart: 1 };
   } },
   'q-new': { topic: 'pchange', name: 'הערך אחרי השינוי', make: (o = {}) => {
-    let { N, p, st } = o;
-    if (N == null) { p = pick([5, 10, 15, 20, 25, 30, 40, 50, -5, -10, -15, -20, -25, -30, -35, -40, -50]); N = pick([40, 60, 80, 120, 150, 200, 240, 260, 300, 500, 800]); st = rnd(0, 2); }
-    if (st === 3) p = Math.abs(p);
+    let { N, p } = o; const C = ctxOf(o);
+    if (o.st === 3) p = Math.abs(p);
+    if (N == null) do { p = pick(PS1); N = pick(C.Ns); } while (!pctOK(C, p) || !wholeOK(C, N * (1 + p / 100), (Math.abs(p) * N) / 100));
     const V = R2(N * (1 + p / 100)), up = p > 0, a = Math.abs(p);
-    const text = [`מחירו של מוצר היה ${fmt(N)} ש"ח. המחיר ${up ? 'עלה' : 'ירד'} ב-$${a}%$. מה המחיר החדש?`,
-      `${up ? 'הגדילו' : 'הקטינו'} את המספר $${fmt(N)}$ ב-$${a}%$. מה התקבל?`,
-      `בספרייה היו ${fmt(N)} ספרים. מספר הספרים ${up ? 'גדל' : 'קטן'} ב-$${a}%$. כמה ספרים יש עכשיו?`,
-      `משכורתה של יעל לפני ההעלאה הייתה ${fmt(N)} ש"ח. מנהל החברה החליט לתת לה תוספת של $${a}%$ למשכורת. מה משכורתה אחרי ההעלאה?`][st || 0];
-    return { text, parts: [num('', '', V, st === 0 || st === 3 ? 'ש"ח' : '')],
+    const text = C === CTX.num ? `${up ? 'הגדילו' : 'הקטינו'} את המספר $${fmt(N)}$ ב-$${a}%$. מה התקבל?`
+      : C === CTX.salary && up ? `משכורתה של יעל לפני ההעלאה הייתה ${fmt(N)} ש"ח. מנהל החברה החליט לתת לה תוספת של $${a}%$ למשכורת. מה משכורתה אחרי ההעלאה?`
+      : `${C.start(N)} ${C.s} ${verb(C, p)} ב-$${a}%$. ${C.qNew}`;
+    return { text, parts: [num('', '', V, C.u)], fig: qfig(C, N, [p], [1]),
       steps: [`${up ? 'עלייה' : 'ירידה'} של $${a}%$: כופלים ב-$${fmt(R2(1 + p / 100))}$.`, `$${fmt(N)} × ${fmt(R2(1 + p / 100))} = ${fmt(V)}$`, `דרך אחרת: $${a}%$ מ-$${fmt(N)}$ הם $${fmt(R2((a * N) / 100))}$, ו-$${fmt(N)} ${up ? '+' : '−'} ${fmt(R2((a * N) / 100))} = ${fmt(V)}$`],
-      viz: { t: 'pchange', N, steps: [p] }, vstart: 1 };
+      viz: pviz(C, N, [p]), vstart: 1 };
   } },
-  'q-orig': { topic: 'pchange', name: 'המחיר לפני השינוי', make: (o = {}) => {
-    let { V, p } = o;
-    if (V == null) { p = pick([10, 20, 25, 50, -10, -20, -25, -30, -40, -50, 15, -15]); const N = pick([40, 60, 80, 120, 160, 180, 200, 240, 300, 400]); V = R2(N * (1 + p / 100)); }
+  'q-orig': { topic: 'pchange', name: 'הערך לפני השינוי', make: (o = {}) => {
+    let { V, p } = o; const C = o.V != null && !o.c ? CTX.price : ctxOf(o, ['num']);
+    if (V == null) { let N; do { p = pick([10, 20, 25, 50, -10, -20, -25, -30, -40, -50, 15, -15]); N = pick(C.Ns); V = R2(N * (1 + p / 100)); } while (!pctOK(C, p) || !wholeOK(C, V, V / (100 + p))); }
     const N = R2(V / (1 + p / 100)), up = p > 0, a = Math.abs(p);
-    return { text: `מחירו של מוצר אחרי ש${up ? 'התייקר' : 'הוזל'} ב-$${a}%$ הוא ${fmt(V)} ש"ח. מה היה המחיר לפני ${up ? 'ההתייקרות' : 'ההוזלה'}?`,
-      parts: [num('', '', N, 'ש"ח')],
-      steps: [`המחיר החדש הוא $${100 + p}%$ מהמחיר המקורי (לא $100%$!).`, `$${100 + p}% = ${fmt(V)}$, ולכן $1% = ${fmt(V)} ÷ ${100 + p} = ${fmt(R2(V / (100 + p)))}$`, `$100% = ${fmt(N)}$ ש"ח`, `או: $${fmt(V)} ÷ ${fmt(R2(1 + p / 100))} = ${fmt(N)}$. בדיקה: $${fmt(N)} × ${fmt(R2(1 + p / 100))} = ${fmt(V)}$ ✓`],
-      viz: { t: 'pchange', N, steps: [p], find: 'orig' }, vstart: 2 };
+    const text = isPrice(C) && C === CTX.price ? `מחירו של מוצר אחרי ש${up ? 'התייקר' : 'הוזל'} ב-$${a}%$ הוא ${fmt(V)} ש"ח. מה היה המחיר לפני ${up ? 'ההתייקרות' : 'ההוזלה'}?`
+      : `${C.s} ${verb(C, p)} ב-$${a}%$, ו${C.now || 'עכשיו'} ${isNow(C)} ${fmt(V)}${C.u ? ` ${C.u}` : ''}. ${C.qOrig}`;
+    return { text, parts: [num('', '', N, C.u)], fig: qfig(C, N, [p], [0]),
+      steps: [`הערך החדש הוא $${100 + p}%$ מהערך המקורי (לא $100%$!).`, `$${100 + p}% = ${fmt(V)}$, ולכן $1% = ${fmt(V)} ÷ ${100 + p} = ${fmt(R2(V / (100 + p)))}$`, `$100% = ${fmt(N)}$${C.u ? ` ${C.u}` : ''}`, `או: $${fmt(V)} ÷ ${fmt(R2(1 + p / 100))} = ${fmt(N)}$. בדיקה: $${fmt(N)} × ${fmt(R2(1 + p / 100))} = ${fmt(V)}$ ✓`],
+      viz: pviz(C, N, [p], 'orig'), vstart: 2 };
   } },
   'q-pct': { topic: 'pchange', name: 'בכמה אחוזים השתנה?', make: (o = {}) => {
-    let { A, B } = o;
-    if (A == null) { const p = pick([10, 20, 25, 30, 40, 50, 60, 75, -10, -20, -25, -30, -40, -50, 15, -15]); A = pick([40, 80, 120, 200, 240, 300, 400]); B = R2(A * (1 + p / 100)); }
-    const p = R2(((B - A) / A) * 100), up = p > 0;
-    return { text: `מחירו של מוצר היה ${fmt(A)} ש"ח, ועכשיו הוא ${fmt(B)} ש"ח.`,
-      parts: [choice('א', 'המחיר...', ['עלה', 'ירד'], up ? 'עלה' : 'ירד'), num('ב', 'בכמה אחוזים?', Math.abs(p), '%')],
-      steps: [`השינוי: $${fmt(B)} − ${fmt(A)} = ${fmt(R2(B - A))}$ ש"ח.`, `משווים תמיד למחיר המקורי: $${fmt(Math.abs(R2(B - A)))}/${fmt(A)} = ${fmt(Math.abs(p))}/100$`, `${up ? 'עלייה' : 'ירידה'} של $${fmt(Math.abs(p))}%$. (או: $${fmt(B)} ÷ ${fmt(A)} = ${fmt(R2(B / A))}$, כלומר $${fmt(R2((B / A) * 100))}%$ מהמקורי)`],
-      viz: { t: 'pchange', N: A, steps: [p] }, vstart: 0 };
+    let { A, B } = o; const C = o.A != null && !o.c ? CTX.price : ctxOf(o, ['num']);
+    if (A == null) { let p; do { p = pick([10, 20, 25, 30, 40, 50, 60, 75, -10, -20, -25, -30, -40, -50, 15, -15]); A = pick(C.Ns); B = R2(A * (1 + p / 100)); } while (!pctOK(C, p) || !wholeOK(C, B)); }
+    const p = R2(((B - A) / A) * 100), up = p > 0, U = C.u ? ` ${C.u}` : '';
+    const text = C === CTX.price ? `מחירו של מוצר היה ${fmt(A)} ש"ח, ועכשיו הוא ${fmt(B)} ש"ח.` : `${C.start(A)} ${C.now || 'עכשיו'} ${C.s} ${isNow(C)} ${fmt(B)}${U}.`;
+    return { text, fig: qfig(C, A, [p], [], [0]),
+      parts: [choice('א', `${C.s}...`, [C.up, C.down], up ? C.up : C.down), num('ב', 'בכמה אחוזים?', Math.abs(p), '%')],
+      steps: [`השינוי: $${fmt(B)} − ${fmt(A)} = ${fmt(R2(B - A))}$${U}.`, `משווים תמיד לערך המקורי: $${fmt(Math.abs(R2(B - A)))}/${fmt(A)} = ${fmt(Math.abs(p))}/100$`, `${up ? 'עלייה' : 'ירידה'} של $${fmt(Math.abs(p))}%$. (או: $${fmt(B)} ÷ ${fmt(A)} = ${fmt(R2(B / A))}$, כלומר $${fmt(R2((B / A) * 100))}%$ מהמקורי)`],
+      viz: pviz(C, A, [p]), vstart: 0 };
   } },
   'q-cmp': { topic: 'pchange', name: 'מה גדול יותר?', make: (o = {}) => {
     let { a, b, c, d } = o;
@@ -291,16 +319,20 @@ export const GEN2 = {
       viz: { t: 'percent', p: a, whole: b }, vstart: 2 };
   } },
   'q-two': { topic: 'pchange', deep: true, name: 'שני שינויים ברצף', make: (o = {}) => {
-    let { N, p1, p2 } = o;
-    if (N == null) { do { N = pick([50, 100, 150, 200, 250, 400, 500]); p1 = pick([10, 20, 25, 30, 50, -10, -20, -30]); p2 = pick([10, 20, 25, -10, -20, -25, -30, -50].filter((x) => x !== p1)); if (Math.random() < 0.4) p2 = -p1; } while (Math.abs(N * (1 + p1 / 100) * (1 + p2 / 100) * 100 - Math.round(N * (1 + p1 / 100) * (1 + p2 / 100) * 100)) > 1e-7); }
-    const v1 = R2(N * (1 + p1 / 100)), v2 = R2(v1 * (1 + p2 / 100)), tot = R2(((v2 - N) / N) * 100);
+    let { N, p1, p2 } = o; const C = o.N != null && !o.c ? CTX.price : ctxOf(o, ['num', 'plant', 'salary']);
+    if (N == null) { do { N = pick(C.Ns); p1 = pick([10, 20, 25, 30, 50, -10, -20, -30]); p2 = pick([10, 20, 25, -10, -20, -25, -30, -50].filter((x) => x !== p1)); if (Math.random() < 0.4) p2 = -p1; } while (!wholeOK(C, N * (1 + p1 / 100), N * (1 + p1 / 100) * (1 + p2 / 100))); }
+    const v1 = R2(N * (1 + p1 / 100)), v2 = R2(v1 * (1 + p2 / 100)), tot = R2(((v2 - N) / N) * 100), U = C.u ? ` ${C.u}` : '';
     const w = (p) => (p > 0 ? `התייקר ב-$${p}%$` : `הוזל ב-$${-p}%$`);
-    return { text: `מחירו של מוצר ${fmt(N)} ש"ח. המחיר ${w(p1)}, ולאחר מכן המחיר החדש ${w(p2)}.`,
-      parts: [num('א', 'מה המחיר בסוף?', v2, 'ש"ח'), choice('ב', 'בהשוואה למחיר ההתחלתי, המחיר בסוף...', ['גבוה יותר', 'נמוך יותר', 'שווה'], tot > 0 ? 'גבוה יותר' : tot < 0 ? 'נמוך יותר' : 'שווה'),
-        num('', 'בכמה אחוזים (מהמחיר ההתחלתי)?', Math.abs(tot), '%')],
-      steps: [`שינוי ראשון: $${fmt(N)} × ${fmt(R2(1 + p1 / 100))} = ${fmt(v1)}$`, `השינוי השני מחושב מהמחיר החדש: $${fmt(v1)} × ${fmt(R2(1 + p2 / 100))} = ${fmt(v2)}$`,
-        `השינוי הכולל: $${fmt(R2(v2 - N))}$ ש"ח מתוך $${fmt(N)}$, כלומר $${fmt(tot)}%$.`, p1 === -p2 ? `שימו לב: $+${Math.abs(p1)}%$ ואז $−${Math.abs(p1)}%$ לא מחזירים למחיר ההתחלתי!` : `בבת אחת: $${fmt(R2(1 + p1 / 100))} × ${fmt(R2(1 + p2 / 100))} = ${fmt(R2(v2 / N))}$`],
-      viz: { t: 'pchange', N, steps: [p1, p2] }, vstart: 1 };
+    const pr = C === CTX.price;
+    const text = pr ? `מחירו של מוצר ${fmt(N)} ש"ח. המחיר ${w(p1)}, ולאחר מכן המחיר החדש ${w(p2)}.`
+      : `${C.start(N)} ${C.s} ${verb(C, p1)} ב-$${Math.abs(p1)}%$, ולאחר מכן ${verb(C, p2)} ב-$${Math.abs(p2)}%$ נוספים.`.replace(' נוספים.', p1 * p2 > 0 ? ' נוספים.' : '.');
+    const what = pr ? 'המחיר' : C.s;
+    return { text, fig: qfig(C, N, [p1, p2], [1, 2]),
+      parts: [num('א', `מה ${what} בסוף?`, v2, C.u), choice('ב', `בהשוואה להתחלה, ${what} בסוף...`, ['גבוה יותר', 'נמוך יותר', 'שווה'].map((x) => (pr || !C.f ? x : x.replace('גבוה', 'גבוהה').replace('נמוך', 'נמוכה').replace('שווה', 'שווה'))), tot > 0 ? (pr || !C.f ? 'גבוה יותר' : 'גבוהה יותר') : tot < 0 ? (pr || !C.f ? 'נמוך יותר' : 'נמוכה יותר') : 'שווה'),
+        num('', 'בכמה אחוזים (מהערך ההתחלתי)?', Math.abs(tot), '%')],
+      steps: [`שינוי ראשון: $${fmt(N)} × ${fmt(R2(1 + p1 / 100))} = ${fmt(v1)}$`, `השינוי השני מחושב מהערך החדש: $${fmt(v1)} × ${fmt(R2(1 + p2 / 100))} = ${fmt(v2)}$`,
+        `השינוי הכולל: $${fmt(R2(v2 - N))}$${U} מתוך $${fmt(N)}$, כלומר $${fmt(tot)}%$.`, p1 === -p2 ? `שימו לב: $+${Math.abs(p1)}%$ ואז $−${Math.abs(p1)}%$ לא מחזירים לערך ההתחלתי!` : `בבת אחת: $${fmt(R2(1 + p1 / 100))} × ${fmt(R2(1 + p2 / 100))} = ${fmt(R2(v2 / N))}$`],
+      viz: pviz(C, N, [p1, p2]), vstart: 1 };
   } },
   'q-rect': { topic: 'pchange', deep: true, name: 'שינוי בצלעות ושינוי בשטח', make: (o = {}) => {
     let { a, p } = o;
@@ -310,6 +342,7 @@ export const GEN2 = {
       parts: [num('א', 'מה אורך הצלע החדשה?', b, 'ס"מ'), num('ב', 'בכמה אחוזים השתנה היקף הריבוע?', Math.abs(p), '%'), num('ג', 'בכמה אחוזים השתנה שטח הריבוע?', Math.abs(ch), '%')],
       steps: [`צלע חדשה: $${a} × ${fmt(R2(1 + p / 100))} = ${fmt(b)}$`, `היקף: $${P1} → ${fmt(P2)}$, גם הוא $${Math.abs(p)}%$ (כי כל הצלעות השתנו באותו אחוז).`,
         `שטח: $${a}² = ${S1}$ → $${fmt(b)}² = ${fmt(S2)}$`, `$${fmt(S2)} ÷ ${S1} = ${fmt(R2(S2 / S1))}$, כלומר שינוי של $${fmt(Math.abs(ch))}%$ (ולא $${Math.abs(p)}%$! השטח מוכפל ב-$${fmt(R2(1 + p / 100))} × ${fmt(R2(1 + p / 100))}$)`],
+      fig: { t: 'pq', N: a, steps: [p], unit: 'ס"מ', icon: '⬛', hide: [1], names: ['צלע לפני', 'צלע אחרי'] },
       viz: { t: 'pchange', N: S1, steps: [ch] }, vstart: 1 };
   } },
 
