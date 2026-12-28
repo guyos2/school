@@ -4,6 +4,7 @@ import { esc, ltr, viewSignal } from './ui.js';
 import { getProgress, isOnline, syncKid } from './store.js';
 import { MASTERED_BOX } from './srs.js';
 import { PLACES } from './viz/numbers.js';
+import { PERSONS } from './viz/lashon.js';
 import { GEN as MATH_GEN } from './modules/mathGen.js';
 
 const DAY = 864e5;
@@ -17,9 +18,10 @@ const PART_TITLES = {
   chars: 'מאפייני החיים', needs: 'צורכי קיום', alive: 'חי או לא חי', food: 'הזנה', repro: 'רבייה', move: 'תנועה', comm: 'תקשורת והפרשה', cloze: 'השלמת משפטים',
   ratio: 'יחס ופרופורציה', scale: 'קנה מידה', circle: 'מעגל ועיגול', percent: 'אחוזים', pyth: 'פיתגורס', angles: 'זוויות מתאימות', sheet: 'דף החזרה',
   n: 'שם עצם', a: 'שם תואר', v: 'פעלים וזמנים', r: 'גופים מאזכרים', find: 'מוצאים בטקסט', read: 'קוראים ועונים',
+  num: 'שם המספר', noun: 'שם עצם', adj: 'שם תואר', pl: 'יחיד ורבים', poss: 'כינוי שייכות', gen: 'זכר ונקבה', write: 'כותבים לבד',
   q: 'מילות שאלה ורמות', conn: 'מילות קישור', ref: 'מאזכרים', pos: 'חלקי דיבור', np: 'צירופים שמניים', lang: 'לשון בטקסט', open: 'שאלות פתוחות',
 };
-const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', nt: 'nature', lf: 'life', hb: 'hebrew', m8: 'math', h8: 'hebrew8',
+const PREFIX_MODULE = { mul: 'times', en: 'english-letters', fr: 'fractions', gr: 'grammar', dc: 'dictation', col: 'column', nu: 'numbers', be: 'be', sc: 'science', nt: 'nature', lf: 'life', hb: 'hebrew', m8: 'math', h8: 'hebrew8', ls: 'lashon',
   vo: 'units', ug: 'units', rd: 'units', uw: 'units' };
 
 const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -269,6 +271,17 @@ function numbersLabel(a, b) {
   return { cmp: 'השוואה: &lt;, &gt;, =', gap: 'השלמת ספרה חסרה', pv: 'ערך הספרה', ord: 'סידור מהקטן לגדול', own: 'כותבים 5 מספרים ומסדרים' }[a] ?? esc(a);
 }
 
+// לשון: ls:<topic>:<kind>:<id> (multiple choice), ls:w:<topic>:<id> (typed), ls:find:<cat>:<text>.
+function lashonLabel(a, b, c, d) {
+  if (a === 'find') return `מוצאים בקטע: ${PART_TITLES[{ n: 'noun', a: 'adj', m: 'num' }[b]]}`;
+  const typed = a === 'w';
+  const [topic, kind, id] = typed ? [b, '', c] : [a, b, c];
+  let what = /[\u05D0-\u05EA]/.test(id) ? esc(id) : '';
+  if (topic === 'num' && (typed || kind === 'c' || kind === 'o')) what = `${typed ? id.replace('o', '') : id} ב${d === 'm' ? 'זכר' : 'נקבה'}`;
+  if (topic === 'poss') what = PERSONS.find((p) => p.id === (typed ? d : id))?.of ?? '';
+  return `${PART_TITLES[topic]}${what ? `: ${what}` : ''}${typed ? ' (בכתיבה)' : ''}`;
+}
+
 function itemLabel(key, grammar) {
   const [prefix, a, b, c] = key.split(':');
   if (prefix === 'mul') return ltr(a.replace('x', ' × '));
@@ -281,6 +294,7 @@ function itemLabel(key, grammar) {
   if (prefix === 'm8') return a === 'sheet' ? `דף החזרה, שאלה ${esc(b)}` : esc(MATH_GEN[a]?.name ?? a);
   if (prefix === 'nt') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `משאבי טבע ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'lf') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `מאפייני החיים ${ltr(esc(key.slice(3)))}`;
+  if (prefix === 'ls') return lashonLabel(...key.split(':').slice(1));
   if (prefix === 'sc') return `מדעים ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'vo') return ltr(esc(a.replace(/-/g, ' ')));
   if (prefix === 'ug') return `דקדוק, תרגיל ${+b + 1}`;

@@ -13,6 +13,7 @@ import { renderLife } from './modules/life.js';
 import { renderScience } from './modules/science.js';
 import { renderHebrew } from './modules/hebrew.js';
 import { renderHebrew8 } from './modules/hebrew8.js';
+import { renderLashon } from './modules/lashon.js';
 import { renderMath } from './modules/math.js';
 import { renderStats } from './stats.js';
 import { setEnglishPace, canSpeak, say, englishVoices, chosenVoice, chooseVoice, autoVoiceName } from './speech.js';
@@ -33,6 +34,7 @@ const MODULES = {
   science: { title: 'מדעים', icon: '🔬', render: renderScience },
   hebrew: { title: 'הבנת הנקרא ולשון', icon: '📖', render: renderHebrew },
   hebrew8: { title: 'עברית: הבנת הנקרא ולשון', icon: '📝', render: renderHebrew8 },
+  lashon: { title: 'בוחן בשפה', icon: '📝', render: renderLashon },
   math: { title: 'מתמטיקה', icon: '📐', render: renderMath },
   speaking: { title: 'מדברים אנגלית', icon: '🗣️' },
   units: { title: 'חומר מהכיתה', icon: '📸', render: renderUnits },
