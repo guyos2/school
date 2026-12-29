@@ -2404,6 +2404,102 @@
    "wrong": 0,
    "due": 1797692489418,
    "updated": 1797678089418
+  },
+  "ls:num:c:2:m": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538141191,
+   "updated": 1798523741191
+  },
+  "ls:num:c:16:m": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538146150,
+   "updated": 1798523746150
+  },
+  "ls:num:o:7:m": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538151556,
+   "updated": 1798523751556
+  },
+  "ls:num:c:15:f": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538170236,
+   "updated": 1798523770236
+  },
+  "ls:num:k:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538186956,
+   "updated": 1798523786956
+  },
+  "ls:num:k:8": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1798523795619,
+   "updated": 1798523795619
+  },
+  "ls:num:f:0": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538206623,
+   "updated": 1798523806623
+  },
+  "ls:num:i:num6": {
+   "box": 1,
+   "seen": 1,
+   "right": 0,
+   "wrong": 1,
+   "due": 1798523819947,
+   "updated": 1798523819947
+  },
+  "ls:num:c:3:f": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538242578,
+   "updated": 1798523842578
+  },
+  "ls:num:o:3:m": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538257570,
+   "updated": 1798523857570
+  },
+  "ls:num:i:num5": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538269705,
+   "updated": 1798523869705
+  },
+  "ls:num:c:9:f": {
+   "box": 1,
+   "seen": 1,
+   "right": 1,
+   "wrong": 0,
+   "due": 1798538276650,
+   "updated": 1798523876650
   }
  },
  "sessions": [
@@ -3449,7 +3545,18 @@
    "total": 12,
    "correct": 11,
    "ms": 72446
+  },
+  {
+   "id": "a8071ea8-46fa-431a-ae21-877ff25d6996",
+   "at": 1798523891377,
+   "mastered": 0,
+   "module": "lashon",
+   "part": "num",
+   "unit": "2026-12-28-lashon",
+   "total": 12,
+   "correct": 10,
+   "ms": 158101
   }
  ],
- "updated": 1797774906393
+ "updated": 1798523891377
 }
