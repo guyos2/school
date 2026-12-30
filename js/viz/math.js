@@ -2,6 +2,7 @@
 // Each method: { id, name, icon, ok?(spec), render(spec) → { html, caption } }. A spec carries `t` (the topic).
 import { esc } from '../ui.js';
 import { CONG_METHODS, PCHANGE_METHODS, PQ_METHODS, DATA_METHODS } from './math2.js';
+import { MATH4_METHODS } from './math4.js';
 
 export const fmt = (n) => (typeof n === 'number' ? Number(n.toFixed(4)).toLocaleString('en-US', { maximumFractionDigits: 3 }) : String(n));
 export const eq = (s) => `<span class="eq">${s}</span>`;
@@ -303,7 +304,7 @@ export const ANGLE_METHODS = [
 ];
 
 export const METHODS = { ratio: RATIO_METHODS, scale: SCALE_METHODS, circle: CIRCLE_METHODS, percent: PERCENT_METHODS, pyth: PYTH_METHODS, angles: ANGLE_METHODS,
-  cong: CONG_METHODS, pchange: PCHANGE_METHODS, data: DATA_METHODS, pq: PQ_METHODS };
+  cong: CONG_METHODS, pchange: PCHANGE_METHODS, data: DATA_METHODS, pq: PQ_METHODS, ...MATH4_METHODS };
 
 // The figure a question shows with its text (a chart, a table, two triangles): the first method of its topic.
 export const figure = (spec) => `<div class="m8-fig">${METHODS[spec.t][0].render(spec).html}</div>`;

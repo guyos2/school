@@ -5,7 +5,7 @@ import { COLORS } from '../ui.js';
 
 const eq = (s) => `<span class="eq">${s}</span>`;
 const svg = (w, h, body) =>
-  `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" style="direction:ltr" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
 // 47 -> [40, 7], 6 -> [6], 40 -> [40].
 function parts(n) {
@@ -31,7 +31,7 @@ function box(a, b) {
       const w = bp * wUnit;
       const c = COLORS[(i * bParts.length + j) % COLORS.length];
       body += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>`;
-      body += t(x + w / 2, y + h / 2, ap * bp, 'viz-in');
+      body += t(x + w / 2, y + h / 2, ap * bp);
       x += w + gap;
     });
     body += t(off - 24, y + h / 2, ap, 'viz-num-sm');

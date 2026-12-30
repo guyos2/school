@@ -1,14 +1,18 @@
 // Column arithmetic (חיבור, חיסור וכפל במאונך): the solving plan, the board, and visualizations.
 // plan(ex) turns an exercise { op: 'add'|'sub'|'mul', a, b } into the ordered steps a kid
 // does on paper, right to left. Each step carries a patch that the board applies once done.
+import { thePlace } from './numbers.js';
+
 const eq = (s) => `<span class="eq">${s}</span>`;
 const svg = (w, h, body) =>
   `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" style="direction:ltr" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
-export const PLACE = ['אחדות', 'עשרות', 'מאות', 'אלפים', 'עשרות אלפים'];
-export const PLACE_COLOR = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+export const PLACE = ['אחדות', 'עשרות', 'מאות', 'אלפים', 'עשרות אלפים', 'מאות אלפים', 'מיליונים'];
+export const PLACE_COLOR = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#ef4444'];
 export const SYM = { add: '+', sub: '−', mul: '×' };
 
+// Big numbers get commas: 345000 → 345,000 (up to 9999 they stay as they are written on the board).
+const f = (n) => (Math.abs(n) >= 10000 ? n.toLocaleString('en-US') : String(n));
 const digits = (n) => String(n).split('').reverse().map(Number);
 export const resultOf = ({ op, a, b }) => (op === 'add' ? a + b : op === 'sub' ? a - b : a * b);
 export const exText = (ex) => `${ex.a} ${SYM[ex.op]} ${ex.b}`;
@@ -20,7 +24,7 @@ export function plan(ex) {
   const resLen = String(resultOf(ex)).length;
   const W = Math.max(A.length, B.length, resLen);
   const steps = [];
-  const col = (p) => `עמודת ה${PLACE[p]}`;
+  const col = (p) => `עמודת ${thePlace(p)}`;
 
   if (op === 'add') {
     const n = Math.max(A.length, B.length);
@@ -81,8 +85,8 @@ export function plan(ex) {
         for (let k = p + 1; k < j; k++) tops[k] = 9;
         let text = `לוקחים 1 מ${col(j)}: ה-${top[j]} הופך ל-${top[j] - 1}.`;
         if (j > p + 1) {
-          const zeros = Array.from({ length: j - p - 1 }, (_, k) => PLACE[p + 1 + k]);
-          text = `ב${zeros.map((z) => `עמודת ה${z}`).join(' וב')} יש 0, אז ממשיכים שמאלה עד ${col(j)}. ${text} ` +
+          const zeros = Array.from({ length: j - p - 1 }, (_, k) => thePlace(p + 1 + k));
+          text = `ב${zeros.map((z) => `עמודת ${z}`).join(' וב')} יש 0, אז ממשיכים שמאלה עד ${col(j)}. ${text} ` +
             `כל 0 בדרך הופך ל-10, נותן 1 הלאה ונשאר 9.`;
         }
         text += ` ה-${t} ב${col(p)} מקבל 10 והופך ל-${t + 10}.`;
@@ -224,8 +228,8 @@ function blocks(ex) {
     const over = Object.entries(sums).filter(([, s]) => s >= 10).map(([p]) => `ב${PLACE[p]}`);
     return {
       html: pvTable(W, [
-        { label: ex.a, cells: toCells(A) },
-        { label: `+ ${ex.b}`, cells: toCells(B) },
+        { label: f(ex.a), cells: toCells(A) },
+        { label: `+ ${f(ex.b)}`, cells: toCells(B) },
         { label: 'ביחד', cells: sums, cls: 'pv-mid' },
         { label: '= אחרי ההעברה', cells: toCells(R), cls: 'pv-res' },
       ]),
@@ -239,9 +243,9 @@ function blocks(ex) {
     const after = Object.fromEntries(A.map((d, p) => [p, fs.top[p] ?? d]));
     return {
       html: pvTable(W, [
-        { label: ex.a, cells: toCells(A) },
+        { label: f(ex.a), cells: toCells(A) },
         { label: 'אחרי הפריטה', cells: after, cls: 'pv-mid' },
-        { label: `− ${ex.b}`, cells: toCells(B) },
+        { label: `− ${f(ex.b)}`, cells: toCells(B) },
         { label: '=', cells: toCells(R), cls: 'pv-res' },
       ]),
       caption: Object.keys(fs.top).length
@@ -253,7 +257,7 @@ function blocks(ex) {
   const prods = toCells(A.map((d) => d * ex.b));
   return {
     html: pvTable(W, [
-      { label: ex.a, cells: toCells(A) },
+      { label: f(ex.a), cells: toCells(A) },
       { label: `כל עמודה × ${ex.b}`, cells: prods, cls: 'pv-mid' },
       { label: '= אחרי ההעברה', cells: toCells(R), cls: 'pv-res' },
     ]),
@@ -268,22 +272,22 @@ function expanded(ex) {
   const { A, B } = plan(ex);
   const row = (p, l, op, r, res) => {
     const c = PLACE_COLOR[p];
-    return `<div class="radd exp-row"><span class="chip" style="background:${c}">${l}</span><span class="op">${op}</span>` +
-      `<span class="chip" style="background:${c}">${r}</span><span class="op">=</span><span class="chip chip-total" style="background:${c}">${res}</span></div>`;
+    return `<div class="radd exp-row"><span class="chip" style="background:${c}">${f(l)}</span><span class="op">${op}</span>` +
+      `<span class="chip" style="background:${c}">${f(r)}</span><span class="op">=</span><span class="chip chip-total" style="background:${c}">${f(res)}</span></div>`;
   };
   let rows, parts, caption;
   if (ex.op === 'add') {
     const n = Math.max(A.length, B.length);
     parts = Array.from({ length: n }, (_, i) => n - 1 - i).map((p) => [p, (A[p] || 0) * 10 ** p, (B[p] || 0) * 10 ** p]);
     rows = parts.map(([p, x, y]) => row(p, x, '+', y, x + y)).join('');
-    caption = `מפרקים כל מספר לאלפים, מאות, עשרות ואחדות, ומחברים כל סוג לחוד:<br>${eq(`${parts.map(([, x, y]) => x + y).join(' + ')} = ${resultOf(ex)}`)}`;
+    caption = `מפרקים כל מספר לאלפים, מאות, עשרות ואחדות, ומחברים כל סוג לחוד:<br>${eq(`${parts.map(([, x, y]) => f(x + y)).join(' + ')} = ${f(resultOf(ex))}`)}`;
   } else if (ex.op === 'sub') {
     const fs = finalState(ex);
     const top = A.map((d, p) => fs.top[p] ?? d);
     parts = Array.from({ length: A.length }, (_, i) => A.length - 1 - i).map((p) => [p, top[p] * 10 ** p, (B[p] || 0) * 10 ** p]);
     rows = parts.map(([p, x, y]) => row(p, x, '−', y, x - y)).join('');
-    const split = parts.map(([, x]) => x).join(' + ');
-    caption = `${Object.keys(fs.top).length ? `קודם פורטים: ${eq(`${ex.a} = ${split}`)}<br>` : ''}ואז מחסרים כל סוג לחוד:<br>${eq(`${parts.map(([, x, y]) => x - y).join(' + ')} = ${resultOf(ex)}`)}`;
+    const split = parts.map(([, x]) => f(x)).join(' + ');
+    caption = `${Object.keys(fs.top).length ? `קודם פורטים: ${eq(`${f(ex.a)} = ${split}`)}<br>` : ''}ואז מחסרים כל סוג לחוד:<br>${eq(`${parts.map(([, x, y]) => f(x - y)).join(' + ')} = ${f(resultOf(ex))}`)}`;
   } else {
     parts = placeParts(A).filter(([, x]) => x > 0);
     rows = parts.map(([p, x]) => row(p, x, '×', ex.b, x * ex.b)).join('');
@@ -294,11 +298,11 @@ function expanded(ex) {
 
 // Jumps on a number line; drawn schematically (equal widths) so small jumps stay readable.
 function jumpLine(start, jumps) {
-  const W = 620, x0 = 30, x1 = 590, y = 150;
+  const W = 620, x0 = 42, x1 = 578, y = 150;
   const step = (x1 - x0) / jumps.length;
   let body = `<line x1="${x0 - 14}" y1="${y}" x2="${x1 + 14}" y2="${y}" stroke="currentColor" stroke-width="3"/>`;
   body += `<circle cx="${x0}" cy="${y}" r="7" fill="currentColor"/>`;
-  body += `<text x="${x0}" y="${y + 34}" class="viz-num-sm" text-anchor="middle">${start}</text>`;
+  body += `<text x="${x0}" y="${y + 34}" class="viz-num-sm" text-anchor="middle">${f(start)}</text>`;
   let pos = start;
   jumps.forEach((j, i) => {
     const xs = x0 + i * step, xe = xs + step;
@@ -307,7 +311,7 @@ function jumpLine(start, jumps) {
     body += `<text x="${(xs + xe) / 2}" y="${y - h - 8}" class="viz-num-sm" text-anchor="middle" fill="${j.color}">${j.label}</text>`;
     pos += j.size;
     body += `<circle cx="${xe}" cy="${y}" r="7" fill="${j.color}"/>`;
-    body += `<text x="${xe}" y="${y + (i % 2 ? 58 : 34)}" class="viz-num-sm" text-anchor="middle">${pos}</text>`;
+    body += `<text x="${xe}" y="${y + (i % 2 ? 58 : 34)}" class="viz-num-sm" text-anchor="middle">${f(pos)}</text>`;
   });
   return svg(W, 220, body);
 }
@@ -323,11 +327,11 @@ function jumps(ex) {
   const sign = ex.op === 'add' ? 1 : -1;
   const B = digits(ex.b);
   const js = placeParts(B).filter(([, x]) => x > 0).map(([p, x]) => ({
-    size: sign * x, label: `${sign > 0 ? '+' : '−'}${x}`, weight: p / Math.max(B.length - 1, 1), color: PLACE_COLOR[p],
+    size: sign * x, label: `${sign > 0 ? '+' : '−'}${f(x)}`, weight: p / Math.max(B.length - 1, 1), color: PLACE_COLOR[p],
   }));
   return {
     html: jumpLine(ex.a, js),
-    caption: `מתחילים ב-${ex.a} ו${sign > 0 ? 'קופצים קדימה' : 'קופצים אחורה'} לפי החלקים של ${ex.b}: ${eq(js.map((j) => j.label).join(' '))}<br>(הקפיצות לא בקנה מידה)`,
+    caption: `מתחילים ב-${eq(f(ex.a))} ו${sign > 0 ? 'קופצים קדימה' : 'קופצים אחורה'} לפי החלקים של ${eq(f(ex.b))}: ${eq(js.map((j) => j.label).join(' '))}<br>(הקפיצות לא בקנה מידה)`,
   };
 }
 

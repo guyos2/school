@@ -9,6 +9,8 @@ const svg = (w, h, body) =>
   `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" style="direction:ltr" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
 export const PLACES = ['אחדות', 'עשרות', 'מאות', 'אלפים', 'עשרות אלפים', 'מאות אלפים', 'מיליונים'];
+// With the article: העשרות, but עשרות האלפים.
+export const thePlace = (p) => ['האחדות', 'העשרות', 'המאות', 'האלפים', 'עשרות האלפים', 'מאות האלפים', 'המיליונים'][p];
 export const PCOLOR = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#ef4444'];
 export const CLASS_NAME = ['יחידות', 'אלפים', 'מיליונים'];
 
@@ -106,7 +108,7 @@ function nTable({ n, hl = -1 }) {
   return {
     html: pvTable([{ s }], { hl }),
     caption: hl >= 0
-      ? `בעמודת ה${PLACES[hl]} יושבת הספרה ${eq(s[s.length - 1 - hl] ?? 0)}. סופרים עמודות מימין: אחדות, עשרות, מאות, אלפים...`
+      ? `בעמודת ${thePlace(hl)} יושבת הספרה ${eq(s[s.length - 1 - hl] ?? 0)}. סופרים עמודות מימין: אחדות, עשרות, מאות, אלפים...`
       : 'כל ספרה יושבת בעמודה שלה. כל שלוש עמודות הן מחלקה: יחידות, אלפים, מיליונים.',
   };
 }
@@ -179,7 +181,7 @@ function cAlign({ a, b }) {
   let caption;
   if (p === -1) caption = `ל-${eq(fmt(a))} יש ${sa.length} ספרות, ול-${eq(fmt(b))} יש ${sb.length}. למספר עם יותר ספרות יש ערך גדול יותר.`;
   else if (p === null) caption = 'כל הספרות זהות, אז המספרים שווים.';
-  else caption = `משווים משמאל, עמודה אחרי עמודה. ההבדל הראשון בעמודת ה${PLACES[p]}: ${eq(`${sa[sa.length - 1 - p]} ${relOf(+sa[sa.length - 1 - p], +sb[sb.length - 1 - p])} ${sb[sb.length - 1 - p]}`)}`;
+  else caption = `משווים משמאל, עמודה אחרי עמודה. ההבדל הראשון בעמודת ${thePlace(p)}: ${eq(`${sa[sa.length - 1 - p]} ${relOf(+sa[sa.length - 1 - p], +sb[sb.length - 1 - p])} ${sb[sb.length - 1 - p]}`)}`;
   return {
     html: pvTable([{ s: sa, label: 'א' }, { s: sb, label: 'ב' }], { marks }),
     caption: `${caption}<br>${eq(`${fmt(a)} ${relOf(a, b)} ${fmt(b)}`)}`,
@@ -316,7 +318,7 @@ function kColumn({ parts }) {
   rows.push({ s: String(total), label: 'ביחד', cls: 'nu-sum' });
   return {
     html: pvTable(rows, { width: String(total).length }),
-    caption: `${parts.map(([c, p]) => `${eq(c)} ${PLACES[p]}: הספרה האחרונה של ${eq(c)} נכנסת לעמודת ה${PLACES[p]}`).join('<br>')}<br>ואז מחברים: ${eqw(`${parts.map(([c, p]) => fmt(c * placeValue(p))).join(' + ')} = ${fmt(total)}`)}`,
+    caption: `${parts.map(([c, p]) => `${eq(c)} ${PLACES[p]}: הספרה האחרונה של ${eq(c)} נכנסת לעמודת ${thePlace(p)}`).join('<br>')}<br>ואז מחברים: ${eqw(`${parts.map(([c, p]) => fmt(c * placeValue(p))).join(' + ')} = ${fmt(total)}`)}`,
   };
 }
 
@@ -401,7 +403,7 @@ function oPairs({ list }) {
   const s = [...list].sort((x, y) => x - y);
   const lines = s.slice(1).map((v, i) => {
     const u = s[i], p = firstDiff(u, v);
-    const why = p === -1 ? `ל-${eq(fmt(v))} יש יותר ספרות` : p === null ? 'שווים' : `בעמודת ה${PLACES[p]}: ${eq(`${String(u)[String(u).length - 1 - p]} < ${String(v)[String(v).length - 1 - p]}`)}`;
+    const why = p === -1 ? `ל-${eq(fmt(v))} יש יותר ספרות` : p === null ? 'שווים' : `בעמודת ${thePlace(p)}: ${eq(`${String(u)[String(u).length - 1 - p]} < ${String(v)[String(v).length - 1 - p]}`)}`;
     return `<div>${eq(`${fmt(u)} < ${fmt(v)}`)} <small class="muted">${why}</small></div>`;
   });
   return { html: `<div class="nu-lines">${lines.join('')}</div>`, caption: 'בודקים כל זוג שכנים: מי קטן יותר, ולמה.' };

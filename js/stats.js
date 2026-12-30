@@ -5,10 +5,11 @@ import { getProgress, isOnline, syncKid } from './store.js';
 import { MASTERED_BOX } from './srs.js';
 import { PLACES } from './viz/numbers.js';
 import { PERSONS } from './viz/lashon.js';
-import { GEN as MATH_GEN } from './modules/mathGen.js';
+import { GEN as MATH_GEN, TOPICS as MATH_TOPICS } from './modules/mathGen.js';
 
 const DAY = 864e5;
 const PART_TITLES = {
+  ...Object.fromEntries(Object.entries(MATH_TOPICS).map(([id, t]) => [id, t.title])),
   letters: 'אותיות', reading: 'קריאה',
   part: 'חלק משלם', name: 'שם השבר', add: 'חיבור', compare: 'השוואה',
   'present-simple': 'הווה פשוט',
@@ -291,7 +292,7 @@ function itemLabel(key, grammar) {
   if (prefix === 'nu') return numbersLabel(a, b);
   if (prefix === 'uw') return ltr(esc(a));
   if (prefix === 'be') return ltr(esc(key.slice(5).replace('___', '…')));
-  if (prefix === 'm8') return a === 'sheet' ? `דף החזרה, שאלה ${esc(b)}` : esc(MATH_GEN[a]?.name ?? a);
+  if (prefix === 'm8') return a === 'sheet' ? (b.startsWith('g4-') ? `שאלת חזרה: ${esc(MATH_GEN[b.replace(/-\d+$/, '')]?.name ?? b)}` : `דף החזרה, שאלה ${esc(b)}`) : esc(MATH_GEN[a]?.name ?? a);
   if (prefix === 'nt') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `משאבי טבע ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'lf') return a === 'c' ? `השלמה: ${esc(b)} ${+c + 1}` : `מאפייני החיים ${ltr(esc(key.slice(3)))}`;
   if (prefix === 'ls') return lashonLabel(...key.split(':').slice(1));

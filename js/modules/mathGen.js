@@ -6,6 +6,7 @@ import { fmt, gcd } from '../viz/math.js';
 import { shuffle, pick } from '../ui.js';
 import { GEN2, TOPICS2 } from './mathGen2.js';
 import { GEN3, TOPICS3 } from './mathWords.js';
+import { GEN4, TOPICS4 } from './mathGen4.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const R2 = (n) => Math.round(n * 100) / 100;
@@ -25,6 +26,7 @@ export const TOPICS = {
   angles: { title: 'זוויות מתאימות', icon: '📏', ch: 'ו' },
   ...TOPICS2,
   ...TOPICS3,
+  ...TOPICS4,
 };
 // The first unit (24.11) lists no topics: these are its chapters.
 export const FIRST_TOPICS = ['ratio', 'scale', 'circle', 'percent', 'pyth', 'angles'];
@@ -373,7 +375,7 @@ export const GEN = {
   } },
 };
 
-Object.assign(GEN, GEN2, GEN3);
+Object.assign(GEN, GEN2, GEN3, GEN4);
 
 function tri() {
   const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]]);

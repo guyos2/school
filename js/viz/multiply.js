@@ -6,7 +6,7 @@ const eq = (s) => `<span class="eq">${s}</span>`;
 
 const EMOJI = ['🍎', '🍓', '⭐', '🐟', '🍪', '🌸', '🚗', '⚽', '🧁', '🦋'];
 const svg = (w, h, body) =>
-  `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  `<svg viewBox="0 0 ${w} ${h}" class="viz-svg" style="direction:ltr" role="img" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const groupWord = (a) => (a === 1 ? 'קבוצה אחת' : `${a} קבוצות`);
 
 function groups(a, b) {
